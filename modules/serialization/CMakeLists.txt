@@ -10,3 +10,4 @@ rover_add_library(rover_module_serialization
         rover_module_scene
     FOLDER "Rover/Modules"
 )
+target_link_libraries(rover_module_serialization PRIVATE Rover::Cgltf Rover::StbImage)

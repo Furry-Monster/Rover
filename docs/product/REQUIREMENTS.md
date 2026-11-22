@@ -83,7 +83,7 @@ NNN 一旦分配永不重用。同一编号的需求可以演化（更新描述�
 
 | ID | 描述 | 状态 | 实现版本 / 计划 | 备注 |
 |----|------|------|----------------|-----|
-| F-301 | GraphicsService（场景渲染、材质） | Implemented | v0.2 | 图调度、HDR/后处理、固定材质场景；材质资源化随 v0.3 资产管线推进 |
+| F-301 | GraphicsService（场景渲染、材质） | Implemented | v0.2 | 图调度、HDR/后处理、glTF 基础颜色与贴图材质；独立材质资源继续推进 |
 | F-302 | PhysicsService（刚体、碰撞） | Accepted | v0.4 | 引擎选型待定 |
 | F-303 | AudioService（混音、空间音频） | Accepted | v0.4 | 引擎选型待定 |
 | F-304 | NetworkService（传输、复制、RPC） | Accepted | v0.4 | 自研或 ENet 封装 |
@@ -97,8 +97,8 @@ NNN 一旦分配永不重用。同一编号的需求可以演化（更新描述�
 | F-403 | particle 模块（CPU + GPU 粒子） | Accepted | v0.3+ | modules/particle/ |
 | F-404 | ui 模块（布局、控件、主题） | Accepted | v0.3 | modules/ui/ |
 | F-405 | ai 模块（导航、行为树、黑板） | Accepted | v0.4 | modules/ai/ |
-| F-406 | serialization 模块（资产格式、import/export） | Accepted | v0.2 已验收 / v0.3 待实现 | JSON/RBIN 场景保存加载与网格路径已验收；外部资产 import/export 按既有路线图在 Phase 3 完成 |
-| F-407 | 场景持久化稳定网格路径，重启加载并恢复 GPU 资源 | Implemented | v0.2 | 内置 cube/quad/sphere；真实 JSON/RBIN 文件往返；ADR-0011 |
+| F-406 | serialization 模块（资产格式、import/export） | Accepted | v0.2 已验收 / v0.3 进行中 | 静态 glTF/GLB、PNG/JPEG、模型依赖恢复和注册表快照已接入；编辑器 import/export 待完成 |
+| F-407 | 场景持久化稳定网格路径，重启加载并恢复 GPU 资源 | Implemented | v0.2 | 内置几何体与 glTF/GLB；JSON/RBIN 往返与共享 GPU 缓存；ADR-0011、ADR-0019 |
 
 ### 1.6 编辑器
 

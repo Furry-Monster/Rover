@@ -1,0 +1,3158 @@
+{
+  "version": 2,
+  "entities": [
+    {
+      "id": 0,
+      "components": {
+        "name": {
+          "value": "Highway Rest Stop"
+        },
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        }
+      }
+    },
+    {
+      "id": 1,
+      "components": {
+        "name": {
+          "value": "Overview Camera"
+        },
+        "transform": {
+          "position": {
+            "x": 13,
+            "y": 12,
+            "z": 18
+          },
+          "rotation": {
+            "w": 0.9225735751446202,
+            "x": 0.22592261868387759,
+            "y": -0.30378112372141897,
+            "z": -0.07439084407670744
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "camera": {
+          "projection": 1,
+          "ortho_size": 7.1,
+          "near_plane": 0.1,
+          "far_plane": 100,
+          "primary": true
+        }
+      }
+    },
+    {
+      "id": 2,
+      "components": {
+        "name": {
+          "value": "Afternoon Sun"
+        },
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "light": {
+          "type": 0,
+          "color": {
+            "x": 1,
+            "y": 0.95,
+            "z": 0.88
+          },
+          "intensity": 2.4,
+          "direction": {
+            "x": -0.3501504876259269,
+            "y": -0.7440697862050946,
+            "z": -0.5689945423921311
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "components": {
+        "name": {
+          "value": "Desert Terrain"
+        },
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 0
+        }
+      }
+    },
+    {
+      "id": 4,
+      "components": {
+        "name": {
+          "value": "Highway"
+        },
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 4.3
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 0
+        }
+      }
+    },
+    {
+      "id": 5,
+      "components": {
+        "name": {
+          "value": "Fuel Station"
+        },
+        "transform": {
+          "position": {
+            "x": -3.8,
+            "y": 0,
+            "z": -1.7
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 0
+        }
+      }
+    },
+    {
+      "id": 6,
+      "components": {
+        "name": {
+          "value": "Camp"
+        },
+        "transform": {
+          "position": {
+            "x": 3.5,
+            "y": 0,
+            "z": -1.3
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 0
+        }
+      }
+    },
+    {
+      "id": 7,
+      "components": {
+        "name": {
+          "value": "Border"
+        },
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 0
+        }
+      }
+    },
+    {
+      "id": 8,
+      "components": {
+        "name": {
+          "value": "Rocks"
+        },
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 0
+        }
+      }
+    },
+    {
+      "id": 9,
+      "components": {
+        "name": {
+          "value": "Diorama Base"
+        },
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": -0.25,
+            "z": 0
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 18,
+            "y": 0.5,
+            "z": 13
+          }
+        },
+        "parent": {
+          "index": 3
+        },
+        "mesh": {
+          "mesh_asset": "builtin://meshes/cube"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "components": {
+        "name": {
+          "value": "Road Segment 1"
+        },
+        "transform": {
+          "position": {
+            "x": -5.25,
+            "y": 0.01,
+            "z": 0
+          },
+          "rotation": {
+            "w": 0.7071067811865476,
+            "x": 0,
+            "y": -0.7071067811865475,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.35,
+            "y": 0.35,
+            "z": 0.35
+          }
+        },
+        "parent": {
+          "index": 4
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Roads/Road_01.glb"
+        }
+      }
+    },
+    {
+      "id": 11,
+      "components": {
+        "name": {
+          "value": "Road Segment 2"
+        },
+        "transform": {
+          "position": {
+            "x": -1.75,
+            "y": 0.01,
+            "z": 0
+          },
+          "rotation": {
+            "w": 0.7071067811865476,
+            "x": 0,
+            "y": -0.7071067811865475,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.35,
+            "y": 0.35,
+            "z": 0.35
+          }
+        },
+        "parent": {
+          "index": 4
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Roads/Road_01.glb"
+        }
+      }
+    },
+    {
+      "id": 12,
+      "components": {
+        "name": {
+          "value": "Road Segment 3"
+        },
+        "transform": {
+          "position": {
+            "x": 1.75,
+            "y": 0.01,
+            "z": 0
+          },
+          "rotation": {
+            "w": 0.7071067811865476,
+            "x": 0,
+            "y": -0.7071067811865475,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.35,
+            "y": 0.35,
+            "z": 0.35
+          }
+        },
+        "parent": {
+          "index": 4
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Roads/Road_01.glb"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "components": {
+        "name": {
+          "value": "Road Segment 4"
+        },
+        "transform": {
+          "position": {
+            "x": 5.25,
+            "y": 0.01,
+            "z": 0
+          },
+          "rotation": {
+            "w": 0.7071067811865476,
+            "x": 0,
+            "y": -0.7071067811865475,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.35,
+            "y": 0.35,
+            "z": 0.35
+          }
+        },
+        "parent": {
+          "index": 4
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Roads/Road_01.glb"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "components": {
+        "name": {
+          "value": "Forecourt 1-1"
+        },
+        "transform": {
+          "position": {
+            "x": -3,
+            "y": 0.02,
+            "z": -2.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 15,
+      "components": {
+        "name": {
+          "value": "Forecourt 1-2"
+        },
+        "transform": {
+          "position": {
+            "x": -3,
+            "y": 0.02,
+            "z": -1.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 16,
+      "components": {
+        "name": {
+          "value": "Forecourt 1-3"
+        },
+        "transform": {
+          "position": {
+            "x": -3,
+            "y": 0.02,
+            "z": -0.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 17,
+      "components": {
+        "name": {
+          "value": "Forecourt 1-4"
+        },
+        "transform": {
+          "position": {
+            "x": -3,
+            "y": 0.02,
+            "z": 0.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 18,
+      "components": {
+        "name": {
+          "value": "Forecourt 1-5"
+        },
+        "transform": {
+          "position": {
+            "x": -3,
+            "y": 0.02,
+            "z": 1.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 19,
+      "components": {
+        "name": {
+          "value": "Forecourt 1-6"
+        },
+        "transform": {
+          "position": {
+            "x": -3,
+            "y": 0.02,
+            "z": 2.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 20,
+      "components": {
+        "name": {
+          "value": "Forecourt 2-1"
+        },
+        "transform": {
+          "position": {
+            "x": -2,
+            "y": 0.02,
+            "z": -2.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 21,
+      "components": {
+        "name": {
+          "value": "Forecourt 2-2"
+        },
+        "transform": {
+          "position": {
+            "x": -2,
+            "y": 0.02,
+            "z": -1.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 22,
+      "components": {
+        "name": {
+          "value": "Forecourt 2-3"
+        },
+        "transform": {
+          "position": {
+            "x": -2,
+            "y": 0.02,
+            "z": -0.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 23,
+      "components": {
+        "name": {
+          "value": "Forecourt 2-4"
+        },
+        "transform": {
+          "position": {
+            "x": -2,
+            "y": 0.02,
+            "z": 0.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 24,
+      "components": {
+        "name": {
+          "value": "Forecourt 2-5"
+        },
+        "transform": {
+          "position": {
+            "x": -2,
+            "y": 0.02,
+            "z": 1.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 25,
+      "components": {
+        "name": {
+          "value": "Forecourt 2-6"
+        },
+        "transform": {
+          "position": {
+            "x": -2,
+            "y": 0.02,
+            "z": 2.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 26,
+      "components": {
+        "name": {
+          "value": "Forecourt 3-1"
+        },
+        "transform": {
+          "position": {
+            "x": -1,
+            "y": 0.02,
+            "z": -2.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 27,
+      "components": {
+        "name": {
+          "value": "Forecourt 3-2"
+        },
+        "transform": {
+          "position": {
+            "x": -1,
+            "y": 0.02,
+            "z": -1.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 28,
+      "components": {
+        "name": {
+          "value": "Forecourt 3-3"
+        },
+        "transform": {
+          "position": {
+            "x": -1,
+            "y": 0.02,
+            "z": -0.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 29,
+      "components": {
+        "name": {
+          "value": "Forecourt 3-4"
+        },
+        "transform": {
+          "position": {
+            "x": -1,
+            "y": 0.02,
+            "z": 0.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 30,
+      "components": {
+        "name": {
+          "value": "Forecourt 3-5"
+        },
+        "transform": {
+          "position": {
+            "x": -1,
+            "y": 0.02,
+            "z": 1.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 31,
+      "components": {
+        "name": {
+          "value": "Forecourt 3-6"
+        },
+        "transform": {
+          "position": {
+            "x": -1,
+            "y": 0.02,
+            "z": 2.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 32,
+      "components": {
+        "name": {
+          "value": "Forecourt 4-1"
+        },
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": 0.02,
+            "z": -2.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 33,
+      "components": {
+        "name": {
+          "value": "Forecourt 4-2"
+        },
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": 0.02,
+            "z": -1.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 34,
+      "components": {
+        "name": {
+          "value": "Forecourt 4-3"
+        },
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": 0.02,
+            "z": -0.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 35,
+      "components": {
+        "name": {
+          "value": "Forecourt 4-4"
+        },
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": 0.02,
+            "z": 0.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 36,
+      "components": {
+        "name": {
+          "value": "Forecourt 4-5"
+        },
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": 0.02,
+            "z": 1.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 37,
+      "components": {
+        "name": {
+          "value": "Forecourt 4-6"
+        },
+        "transform": {
+          "position": {
+            "x": 0,
+            "y": 0.02,
+            "z": 2.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 38,
+      "components": {
+        "name": {
+          "value": "Forecourt 5-1"
+        },
+        "transform": {
+          "position": {
+            "x": 1,
+            "y": 0.02,
+            "z": -2.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 39,
+      "components": {
+        "name": {
+          "value": "Forecourt 5-2"
+        },
+        "transform": {
+          "position": {
+            "x": 1,
+            "y": 0.02,
+            "z": -1.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 40,
+      "components": {
+        "name": {
+          "value": "Forecourt 5-3"
+        },
+        "transform": {
+          "position": {
+            "x": 1,
+            "y": 0.02,
+            "z": -0.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 41,
+      "components": {
+        "name": {
+          "value": "Forecourt 5-4"
+        },
+        "transform": {
+          "position": {
+            "x": 1,
+            "y": 0.02,
+            "z": 0.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 42,
+      "components": {
+        "name": {
+          "value": "Forecourt 5-5"
+        },
+        "transform": {
+          "position": {
+            "x": 1,
+            "y": 0.02,
+            "z": 1.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 43,
+      "components": {
+        "name": {
+          "value": "Forecourt 5-6"
+        },
+        "transform": {
+          "position": {
+            "x": 1,
+            "y": 0.02,
+            "z": 2.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 44,
+      "components": {
+        "name": {
+          "value": "Forecourt 6-1"
+        },
+        "transform": {
+          "position": {
+            "x": 2,
+            "y": 0.02,
+            "z": -2.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 45,
+      "components": {
+        "name": {
+          "value": "Forecourt 6-2"
+        },
+        "transform": {
+          "position": {
+            "x": 2,
+            "y": 0.02,
+            "z": -1.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 46,
+      "components": {
+        "name": {
+          "value": "Forecourt 6-3"
+        },
+        "transform": {
+          "position": {
+            "x": 2,
+            "y": 0.02,
+            "z": -0.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 47,
+      "components": {
+        "name": {
+          "value": "Forecourt 6-4"
+        },
+        "transform": {
+          "position": {
+            "x": 2,
+            "y": 0.02,
+            "z": 0.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 48,
+      "components": {
+        "name": {
+          "value": "Forecourt 6-5"
+        },
+        "transform": {
+          "position": {
+            "x": 2,
+            "y": 0.02,
+            "z": 1.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 49,
+      "components": {
+        "name": {
+          "value": "Forecourt 6-6"
+        },
+        "transform": {
+          "position": {
+            "x": 2,
+            "y": 0.02,
+            "z": 2.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 50,
+      "components": {
+        "name": {
+          "value": "Forecourt 7-1"
+        },
+        "transform": {
+          "position": {
+            "x": 3,
+            "y": 0.02,
+            "z": -2.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 51,
+      "components": {
+        "name": {
+          "value": "Forecourt 7-2"
+        },
+        "transform": {
+          "position": {
+            "x": 3,
+            "y": 0.02,
+            "z": -1.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 52,
+      "components": {
+        "name": {
+          "value": "Forecourt 7-3"
+        },
+        "transform": {
+          "position": {
+            "x": 3,
+            "y": 0.02,
+            "z": -0.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 53,
+      "components": {
+        "name": {
+          "value": "Forecourt 7-4"
+        },
+        "transform": {
+          "position": {
+            "x": 3,
+            "y": 0.02,
+            "z": 0.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 54,
+      "components": {
+        "name": {
+          "value": "Forecourt 7-5"
+        },
+        "transform": {
+          "position": {
+            "x": 3,
+            "y": 0.02,
+            "z": 1.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 55,
+      "components": {
+        "name": {
+          "value": "Forecourt 7-6"
+        },
+        "transform": {
+          "position": {
+            "x": 3,
+            "y": 0.02,
+            "z": 2.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Pavement_1.glb"
+        }
+      }
+    },
+    {
+      "id": 56,
+      "components": {
+        "name": {
+          "value": "Fuel Pump 1"
+        },
+        "transform": {
+          "position": {
+            "x": -1.05,
+            "y": 0.04,
+            "z": 2.1
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.8,
+            "y": 0.8,
+            "z": 0.8
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Gas_Pump.glb"
+        }
+      }
+    },
+    {
+      "id": 57,
+      "components": {
+        "name": {
+          "value": "Canopy Pillar 1"
+        },
+        "transform": {
+          "position": {
+            "x": -1.05,
+            "y": 0.04,
+            "z": -0.7
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.5,
+            "y": 0.5,
+            "z": 0.5
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Gas_Pilar.glb"
+        }
+      }
+    },
+    {
+      "id": 58,
+      "components": {
+        "name": {
+          "value": "Fuel Pump 2"
+        },
+        "transform": {
+          "position": {
+            "x": 1.05,
+            "y": 0.04,
+            "z": 2.1
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.8,
+            "y": 0.8,
+            "z": 0.8
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Gas_Pump.glb"
+        }
+      }
+    },
+    {
+      "id": 59,
+      "components": {
+        "name": {
+          "value": "Canopy Pillar 2"
+        },
+        "transform": {
+          "position": {
+            "x": 1.05,
+            "y": 0.04,
+            "z": -0.7
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.5,
+            "y": 0.5,
+            "z": 0.5
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Gas_Pilar.glb"
+        }
+      }
+    },
+    {
+      "id": 60,
+      "components": {
+        "name": {
+          "value": "Canopy Tile 0"
+        },
+        "transform": {
+          "position": {
+            "x": -1.2,
+            "y": 3.04,
+            "z": -1.9
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.6,
+            "y": 0.6,
+            "z": 0.6
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/GasRoof_0.glb"
+        }
+      }
+    },
+    {
+      "id": 61,
+      "components": {
+        "name": {
+          "value": "Canopy Tile 1"
+        },
+        "transform": {
+          "position": {
+            "x": 0.0,
+            "y": 3.04,
+            "z": -1.9
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.6,
+            "y": 0.6,
+            "z": 0.6
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/GasRoof_1.glb"
+        }
+      }
+    },
+    {
+      "id": 62,
+      "components": {
+        "name": {
+          "value": "Canopy Tile 2"
+        },
+        "transform": {
+          "position": {
+            "x": 1.2,
+            "y": 3.04,
+            "z": -1.9
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.6,
+            "y": 0.6,
+            "z": 0.6
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/GasRoof_2.glb"
+        }
+      }
+    },
+    {
+      "id": 63,
+      "components": {
+        "name": {
+          "value": "Canopy Tile 3"
+        },
+        "transform": {
+          "position": {
+            "x": -1.2,
+            "y": 3.04,
+            "z": -0.7
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.6,
+            "y": 0.6,
+            "z": 0.6
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/GasRoof_3.glb"
+        }
+      }
+    },
+    {
+      "id": 64,
+      "components": {
+        "name": {
+          "value": "Canopy Tile 4"
+        },
+        "transform": {
+          "position": {
+            "x": 0.0,
+            "y": 3.04,
+            "z": -0.7
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.6,
+            "y": 0.6,
+            "z": 0.6
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/GasRoof_4.glb"
+        }
+      }
+    },
+    {
+      "id": 65,
+      "components": {
+        "name": {
+          "value": "Canopy Tile 5"
+        },
+        "transform": {
+          "position": {
+            "x": 1.2,
+            "y": 3.04,
+            "z": -0.7
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.6,
+            "y": 0.6,
+            "z": 0.6
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/GasRoof_5.glb"
+        }
+      }
+    },
+    {
+      "id": 66,
+      "components": {
+        "name": {
+          "value": "Canopy Tile 6"
+        },
+        "transform": {
+          "position": {
+            "x": -1.2,
+            "y": 3.04,
+            "z": 0.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.6,
+            "y": 0.6,
+            "z": 0.6
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/GasRoof_6.glb"
+        }
+      }
+    },
+    {
+      "id": 67,
+      "components": {
+        "name": {
+          "value": "Canopy Tile 7"
+        },
+        "transform": {
+          "position": {
+            "x": 0.0,
+            "y": 3.04,
+            "z": 0.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.6,
+            "y": 0.6,
+            "z": 0.6
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/GasRoof_7.glb"
+        }
+      }
+    },
+    {
+      "id": 68,
+      "components": {
+        "name": {
+          "value": "Canopy Tile 8"
+        },
+        "transform": {
+          "position": {
+            "x": 1.2,
+            "y": 3.04,
+            "z": 0.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.6,
+            "y": 0.6,
+            "z": 0.6
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/GasRoof_8.glb"
+        }
+      }
+    },
+    {
+      "id": 69,
+      "components": {
+        "name": {
+          "value": "Station Bin"
+        },
+        "transform": {
+          "position": {
+            "x": 2.4,
+            "y": 0.04,
+            "z": 1.7
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1.5,
+            "y": 1.5,
+            "z": 1.5
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Gas_Station/Trash_Can.glb"
+        }
+      }
+    },
+    {
+      "id": 70,
+      "components": {
+        "name": {
+          "value": "Roadside Sign"
+        },
+        "transform": {
+          "position": {
+            "x": -2.55,
+            "y": 0.04,
+            "z": 2.4
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1.15,
+            "y": 1.15,
+            "z": 1.15
+          }
+        },
+        "parent": {
+          "index": 5
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Roads/Sign_01.glb"
+        }
+      }
+    },
+    {
+      "id": 71,
+      "components": {
+        "name": {
+          "value": "Tent Left"
+        },
+        "transform": {
+          "position": {
+            "x": -1.25,
+            "y": 0.02,
+            "z": -1.0
+          },
+          "rotation": {
+            "w": 0.9914448613738104,
+            "x": 0,
+            "y": 0.13052619222005157,
+            "z": 0
+          },
+          "scale": {
+            "x": 1.05,
+            "y": 1.05,
+            "z": 1.05
+          }
+        },
+        "parent": {
+          "index": 6
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Camp/Tent.glb"
+        }
+      }
+    },
+    {
+      "id": 72,
+      "components": {
+        "name": {
+          "value": "Tent Right"
+        },
+        "transform": {
+          "position": {
+            "x": 1.35,
+            "y": 0.02,
+            "z": -1.3
+          },
+          "rotation": {
+            "w": 0.984807753012208,
+            "x": 0,
+            "y": -0.17364817766693033,
+            "z": 0
+          },
+          "scale": {
+            "x": 1.05,
+            "y": 1.05,
+            "z": 1.05
+          }
+        },
+        "parent": {
+          "index": 6
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Camp/Tent.glb"
+        }
+      }
+    },
+    {
+      "id": 73,
+      "components": {
+        "name": {
+          "value": "Sleeping Bag"
+        },
+        "transform": {
+          "position": {
+            "x": -1.25,
+            "y": 0.03,
+            "z": 0.25
+          },
+          "rotation": {
+            "w": 0.9914448613738104,
+            "x": 0,
+            "y": 0.13052619222005157,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.65,
+            "y": 0.65,
+            "z": 0.65
+          }
+        },
+        "parent": {
+          "index": 6
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Camp/SleepingBag.glb"
+        }
+      }
+    },
+    {
+      "id": 74,
+      "components": {
+        "name": {
+          "value": "Packed Bag Left"
+        },
+        "transform": {
+          "position": {
+            "x": -2.2,
+            "y": 0.03,
+            "z": 0.3
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1.8,
+            "y": 1.8,
+            "z": 1.8
+          }
+        },
+        "parent": {
+          "index": 6
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Camp/Bag.glb"
+        }
+      }
+    },
+    {
+      "id": 75,
+      "components": {
+        "name": {
+          "value": "Packed Bag Right"
+        },
+        "transform": {
+          "position": {
+            "x": 2.25,
+            "y": 0.03,
+            "z": -0.15
+          },
+          "rotation": {
+            "w": 0.9762960071199334,
+            "x": 0,
+            "y": 0.21643961393810288,
+            "z": 0
+          },
+          "scale": {
+            "x": 1.6,
+            "y": 1.6,
+            "z": 1.6
+          }
+        },
+        "parent": {
+          "index": 6
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Camp/Bag.glb"
+        }
+      }
+    },
+    {
+      "id": 76,
+      "components": {
+        "name": {
+          "value": "Cooler"
+        },
+        "transform": {
+          "position": {
+            "x": -0.1,
+            "y": 0.02,
+            "z": 0.2
+          },
+          "rotation": {
+            "w": 0.9961946980917455,
+            "x": 0,
+            "y": 0.08715574274765817,
+            "z": 0
+          },
+          "scale": {
+            "x": 2,
+            "y": 2,
+            "z": 2
+          }
+        },
+        "parent": {
+          "index": 6
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Camp/IceBox.glb"
+        }
+      }
+    },
+    {
+      "id": 77,
+      "components": {
+        "name": {
+          "value": "Cooler Lid"
+        },
+        "transform": {
+          "position": {
+            "x": -0.1,
+            "y": 0.02,
+            "z": 0.2
+          },
+          "rotation": {
+            "w": 0.9961946980917455,
+            "x": 0,
+            "y": 0.08715574274765817,
+            "z": 0
+          },
+          "scale": {
+            "x": 2,
+            "y": 2,
+            "z": 2
+          }
+        },
+        "parent": {
+          "index": 6
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Camp/IceBox_Cover.glb"
+        }
+      }
+    },
+    {
+      "id": 78,
+      "components": {
+        "name": {
+          "value": "Lantern"
+        },
+        "transform": {
+          "position": {
+            "x": -0.1,
+            "y": 0.83,
+            "z": 0.2
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1.9,
+            "y": 1.9,
+            "z": 1.9
+          }
+        },
+        "parent": {
+          "index": 6
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Camp/Lantern.glb"
+        }
+      }
+    },
+    {
+      "id": 79,
+      "components": {
+        "name": {
+          "value": "Camping Cooker"
+        },
+        "transform": {
+          "position": {
+            "x": 1.7,
+            "y": 0.03,
+            "z": 0.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 2.1,
+            "y": 2.1,
+            "z": 2.1
+          }
+        },
+        "parent": {
+          "index": 6
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Camp/Cooker.glb"
+        }
+      }
+    },
+    {
+      "id": 80,
+      "components": {
+        "name": {
+          "value": "Campfire Logs"
+        },
+        "transform": {
+          "position": {
+            "x": 0.65,
+            "y": 0.16,
+            "z": 1.25
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 6
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Props/Camp/Bonfire.glb"
+        }
+      }
+    },
+    {
+      "id": 81,
+      "components": {
+        "name": {
+          "value": "Fire Ring Rock 1"
+        },
+        "transform": {
+          "position": {
+            "x": 1.37,
+            "y": 0.11,
+            "z": 1.25
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.09,
+            "y": 0.09,
+            "z": 0.09
+          }
+        },
+        "parent": {
+          "index": 6
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Rocks/Rock_02.glb"
+        }
+      }
+    },
+    {
+      "id": 82,
+      "components": {
+        "name": {
+          "value": "Fire Ring Rock 2"
+        },
+        "transform": {
+          "position": {
+            "x": 1.0989126573382881,
+            "y": 0.11,
+            "z": 1.8129186673769815
+          },
+          "rotation": {
+            "w": 0.9483236552061993,
+            "x": 0,
+            "y": -0.31730465640509214,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.09,
+            "y": 0.09,
+            "z": 0.09
+          }
+        },
+        "parent": {
+          "index": 6
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Rocks/Rock_02.glb"
+        }
+      }
+    },
+    {
+      "id": 83,
+      "components": {
+        "name": {
+          "value": "Fire Ring Rock 3"
+        },
+        "transform": {
+          "position": {
+            "x": 0.4897849275514537,
+            "y": 0.11,
+            "z": 1.9519480967709129
+          },
+          "rotation": {
+            "w": 0.7986355100472928,
+            "x": 0,
+            "y": -0.6018150231520483,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.09,
+            "y": 0.09,
+            "z": 0.09
+          }
+        },
+        "parent": {
+          "index": 6
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Rocks/Rock_02.glb"
+        }
+      }
+    },
+    {
+      "id": 84,
+      "components": {
+        "name": {
+          "value": "Fire Ring Rock 4"
+        },
+        "transform": {
+          "position": {
+            "x": 0.0013024151102583037,
+            "y": 0.11,
+            "z": 1.562396292164642
+          },
+          "rotation": {
+            "w": 0.5664062369248328,
+            "x": 0,
+            "y": -0.8241261886220157,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.09,
+            "y": 0.09,
+            "z": 0.09
+          }
+        },
+        "parent": {
+          "index": 6
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Rocks/Rock_02.glb"
+        }
+      }
+    },
+    {
+      "id": 85,
+      "components": {
+        "name": {
+          "value": "Fire Ring Rock 5"
+        },
+        "transform": {
+          "position": {
+            "x": 0.0013024151102583037,
+            "y": 0.11,
+            "z": 0.9376037078353583
+          },
+          "rotation": {
+            "w": 0.27563735581699916,
+            "x": 0,
+            "y": -0.9612616959383189,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.09,
+            "y": 0.09,
+            "z": 0.09
+          }
+        },
+        "parent": {
+          "index": 6
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Rocks/Rock_02.glb"
+        }
+      }
+    },
+    {
+      "id": 86,
+      "components": {
+        "name": {
+          "value": "Fire Ring Rock 6"
+        },
+        "transform": {
+          "position": {
+            "x": 0.48978492755145353,
+            "y": 0.11,
+            "z": 0.548051903229087
+          },
+          "rotation": {
+            "w": -0.04361938736533589,
+            "x": 0,
+            "y": -0.9990482215818578,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.09,
+            "y": 0.09,
+            "z": 0.09
+          }
+        },
+        "parent": {
+          "index": 6
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Rocks/Rock_02.glb"
+        }
+      }
+    },
+    {
+      "id": 87,
+      "components": {
+        "name": {
+          "value": "Fire Ring Rock 7"
+        },
+        "transform": {
+          "position": {
+            "x": 1.0989126573382881,
+            "y": 0.11,
+            "z": 0.6870813326230185
+          },
+          "rotation": {
+            "w": -0.35836794954530027,
+            "x": 0,
+            "y": -0.9335804264972017,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.09,
+            "y": 0.09,
+            "z": 0.09
+          }
+        },
+        "parent": {
+          "index": 6
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Rocks/Rock_02.glb"
+        }
+      }
+    },
+    {
+      "id": 88,
+      "components": {
+        "name": {
+          "value": "Rear Guardrail 1"
+        },
+        "transform": {
+          "position": {
+            "x": -6.5,
+            "y": 0.02,
+            "z": -4.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 7
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Roads/Guardrail.glb"
+        }
+      }
+    },
+    {
+      "id": 89,
+      "components": {
+        "name": {
+          "value": "Rear Guardrail 2"
+        },
+        "transform": {
+          "position": {
+            "x": -4.5,
+            "y": 0.02,
+            "z": -4.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 7
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Roads/Guardrail.glb"
+        }
+      }
+    },
+    {
+      "id": 90,
+      "components": {
+        "name": {
+          "value": "Rear Guardrail 3"
+        },
+        "transform": {
+          "position": {
+            "x": -2.5,
+            "y": 0.02,
+            "z": -4.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 7
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Roads/Guardrail.glb"
+        }
+      }
+    },
+    {
+      "id": 91,
+      "components": {
+        "name": {
+          "value": "Rear Guardrail 4"
+        },
+        "transform": {
+          "position": {
+            "x": 1.5,
+            "y": 0.02,
+            "z": -4.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 7
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Roads/Guardrail.glb"
+        }
+      }
+    },
+    {
+      "id": 92,
+      "components": {
+        "name": {
+          "value": "Rear Guardrail 5"
+        },
+        "transform": {
+          "position": {
+            "x": 3.5,
+            "y": 0.02,
+            "z": -4.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 7
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Roads/Guardrail.glb"
+        }
+      }
+    },
+    {
+      "id": 93,
+      "components": {
+        "name": {
+          "value": "Rear Guardrail 6"
+        },
+        "transform": {
+          "position": {
+            "x": 5.5,
+            "y": 0.02,
+            "z": -4.5
+          },
+          "rotation": {
+            "w": 1.0,
+            "x": 0,
+            "y": -0.0,
+            "z": 0
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          }
+        },
+        "parent": {
+          "index": 7
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Roads/Guardrail.glb"
+        }
+      }
+    },
+    {
+      "id": 94,
+      "components": {
+        "name": {
+          "value": "Desert Boulder 1"
+        },
+        "transform": {
+          "position": {
+            "x": -7.5,
+            "y": 0.40590000000000004,
+            "z": -3
+          },
+          "rotation": {
+            "w": 0.9961946980917455,
+            "x": 0,
+            "y": -0.08715574274765817,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.33,
+            "y": 0.33,
+            "z": 0.33
+          }
+        },
+        "parent": {
+          "index": 8
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Rocks/Rock_02.glb"
+        }
+      }
+    },
+    {
+      "id": 95,
+      "components": {
+        "name": {
+          "value": "Desert Boulder 2"
+        },
+        "transform": {
+          "position": {
+            "x": -6.5,
+            "y": 0.3321,
+            "z": -4.9
+          },
+          "rotation": {
+            "w": 0.9238795325112867,
+            "x": 0,
+            "y": -0.3826834323650898,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.27,
+            "y": 0.27,
+            "z": 0.27
+          }
+        },
+        "parent": {
+          "index": 8
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Rocks/Rock_02.glb"
+        }
+      }
+    },
+    {
+      "id": 96,
+      "components": {
+        "name": {
+          "value": "Desert Boulder 3"
+        },
+        "transform": {
+          "position": {
+            "x": 7,
+            "y": 0.4305,
+            "z": -3.9
+          },
+          "rotation": {
+            "w": 0.9914448613738104,
+            "x": 0,
+            "y": -0.13052619222005157,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.35,
+            "y": 0.35,
+            "z": 0.35
+          }
+        },
+        "parent": {
+          "index": 8
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Rocks/Rock_02.glb"
+        }
+      }
+    },
+    {
+      "id": 97,
+      "components": {
+        "name": {
+          "value": "Desert Boulder 4"
+        },
+        "transform": {
+          "position": {
+            "x": 7.5,
+            "y": 0.2706,
+            "z": 1.3
+          },
+          "rotation": {
+            "w": 0.7071067811865476,
+            "x": 0,
+            "y": -0.7071067811865475,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.22,
+            "y": 0.22,
+            "z": 0.22
+          }
+        },
+        "parent": {
+          "index": 8
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Rocks/Rock_02.glb"
+        }
+      }
+    },
+    {
+      "id": 98,
+      "components": {
+        "name": {
+          "value": "Desert Boulder 5"
+        },
+        "transform": {
+          "position": {
+            "x": 5.9,
+            "y": 0.2706,
+            "z": -4.8
+          },
+          "rotation": {
+            "w": 0.42261826174069944,
+            "x": 0,
+            "y": -0.9063077870366499,
+            "z": 0
+          },
+          "scale": {
+            "x": 0.22,
+            "y": 0.22,
+            "z": 0.22
+          }
+        },
+        "parent": {
+          "index": 8
+        },
+        "mesh": {
+          "mesh_asset": "engine://models/3D_Retro_World 0.01/GLTF/Rocks/Rock_02.glb"
+        }
+      }
+    }
+  ]
+}

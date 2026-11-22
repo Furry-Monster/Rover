@@ -72,6 +72,8 @@
 
 | 库 | 版本 / 来源 | License | 用途 | 集成方式 |
 |----|-----------|---------|------|---------|
+| **cgltf** | 1.15 / 固定提交 | MIT | glTF/GLB 解析 | 源码头文件 + STATIC wrapper |
+| **stb_image** | 2.34 / 固定提交 | MIT / Unlicense | 内存 PNG/JPEG 解码 | 源码头文件 + STATIC wrapper |
 | **Slang** | v2026.21 | Apache-2.0 WITH LLVM-exception | 构建期 Slang/HLSL → SPIR-V | 源码副本 + `add_subdirectory`，静态宿主编译器 |
 | **SDL3** | vendored | Zlib | 窗口 / 输入 / 计时（platform 层） | 源码副本 + `add_subdirectory` |
 | **Vulkan-Headers** | 1.4.347 / 固定提交 | Apache-2.0 / MIT | Vulkan API 头文件 | 源码副本 + `add_subdirectory` |
@@ -82,7 +84,7 @@
 | **ImGui** | vendored | MIT | 编辑器 GUI（待 Phase 3） | 源码副本 + 手写 STATIC target |
 | **doctest** | vendored | MIT | 单元测试框架 | 源码副本 + INTERFACE target（header-only） |
 
-**手动 vendor / Git 核对**：`vendor/` 顶层仅包含上表所列库的源码目录（SDL、volk、VulkanMemoryAllocator、spdlog、entt、imgui、doctest、slang、Vulkan-Headers）；不含 `glm/`（线性代数为第一方 [`core/math`](../../core/math/)）。工程根 CMake 仅 `add_subdirectory(vendor)` 接入第三方；不使用 submodule（根目录无 `.gitmodules`）、不在第一方 CMake 中使用 `FetchContent` / `ExternalProject`。各上游库自带的示例 / 测试子目录中的 CMake 脚本不作 Rover 正式构建图的一部分。
+**手动 vendor / Git 核对**：`vendor/` 顶层仅包含上表所列库的源码目录（SDL、volk、VulkanMemoryAllocator、spdlog、entt、imgui、doctest、slang、Vulkan-Headers、cgltf、stb）及第一方 wrapper 目录；不含 `glm/`（线性代数为第一方 [`core/math`](../../core/math/)）。工程根 CMake 仅 `add_subdirectory(vendor)` 接入第三方；不使用 submodule（根目录无 `.gitmodules`）、不在第一方 CMake 中使用 `FetchContent` / `ExternalProject`。各上游库自带的示例 / 测试子目录中的 CMake 脚本不作 Rover 正式构建图的一部分。
 
 详见：[`vendor/CMakeLists.txt`](../../vendor/CMakeLists.txt)。
 
@@ -102,8 +104,6 @@ Slang 配置内联在 `vendor/CMakeLists.txt`，构建静态宿主编译器 `sla
 
 | 库 | 用途 | Phase | License 待审 |
 |----|------|-------|-------------|
-| **tinygltf / cgltf** | GLTF 模型导入 | Phase 3 | MIT (tinygltf) / MIT (cgltf) |
-| **stb_image** | 图片解码（PNG/JPG） | Phase 3 | MIT/Public Domain |
 | **KTX-Software** | KTX2 纹理 | Phase 3 | Apache 2.0 |
 | **Basis Universal** | KTX2 转码后端 | Phase 3 | Apache 2.0 |
 | **miniaudio** 或 **OpenAL Soft** | 音频混音 | Phase 4 | MIT (miniaudio) / LGPL (OpenAL Soft) |
@@ -348,3 +348,7 @@ target_link_libraries(rover_driver_vulkan PRIVATE Rover::Vulkan)
 - [ADR-0002 单一 CMake 构建](../product/adr/ADR-0002-cmake-as-single-build-system.md)
 - [ADR-0007 Shader 源语言选 Slang/HLSL + 转译器](../product/adr/ADR-0007-shader-source-language.md)
 - [ADR-0008 vendor 手动下载（禁用 submodule / FetchContent / find_package）](../product/adr/ADR-0008-vendor-manual-fetch.md)
+
+### 静态模型导入依赖
+
+cgltf 1.15 固定到 `85cd62382dfea638278962690cf515023f33ed00`，stb_image 2.34 固定到 stb 提交 `6b5799bae8a1fe3792691ef4b72ae26434c3e799`。仅保留所需头文件与 LICENSE，归档 SHA-256 和 retained_files 记录在 manifest。第一方 wrapper 在 vendor 中各编译一次，通过 serialization 的 PRIVATE 依赖接入；cgltf 使用 FileAccess 回调，stb_image 关闭 stdio 并只启用 PNG/JPEG。选择依据见 [ADR-0019](../product/adr/ADR-0019-static-model-assets.md)。

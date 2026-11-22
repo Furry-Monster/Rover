@@ -318,6 +318,7 @@ namespace rover
                           "subresources verifies mip/layer views and depth/stencil readback.\n"
                           "Mesh: --exposure positive-value --tone-map reinhard|none\n"
                           "      --verify-rendering --capture path.ppm --resize-test\n"
+                          "      --asset-registry path.json\n"
                           "resize-test defaults to 8 frames and requires at least 6.");
                 return 0;
             }
@@ -332,7 +333,7 @@ namespace rover
                 continue;
             }
             if ((arg != "--demo" && arg != "--scene" && arg != "--frames" && arg != "--exposure" &&
-                 arg != "--tone-map" && arg != "--capture") ||
+                 arg != "--tone-map" && arg != "--capture" && arg != "--asset-registry") ||
                 i + 1 >= argc)
             {
                 std::fprintf(stderr, "Unknown option or missing value: %s\n", argv[i]);
@@ -376,13 +377,20 @@ namespace rover
                 }
                 options.tone_mapping = value == "reinhard";
             }
-            else if (arg == "--capture")
+            else if (arg == "--capture" || arg == "--asset-registry")
             {
                 if (value.empty() || value.starts_with("--"))
                 {
                     return 1;
                 }
-                options.capture_path = value;
+                if (arg == "--capture")
+                {
+                    options.capture_path = value;
+                }
+                else
+                {
+                    options.asset_registry_path = value;
+                }
             }
             else
             {

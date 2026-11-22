@@ -7,6 +7,15 @@ set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
 
 set(ROVER_VENDOR_ROOT "${CMAKE_CURRENT_SOURCE_DIR}")
 
+# Asset import libraries (compiled once, private to serialization).
+add_library(rover_cgltf STATIC cgltf_wrapper/cgltf.c)
+target_include_directories(rover_cgltf SYSTEM PUBLIC "${ROVER_VENDOR_ROOT}/cgltf")
+add_library(Rover::Cgltf ALIAS rover_cgltf)
+
+add_library(rover_stb_image STATIC stb_wrapper/image.c)
+target_include_directories(rover_stb_image SYSTEM PUBLIC "${ROVER_VENDOR_ROOT}/stb")
+add_library(Rover::StbImage ALIAS rover_stb_image)
+
 # ---------------------------------------------------------------------------
 # SDL3
 # ---------------------------------------------------------------------------

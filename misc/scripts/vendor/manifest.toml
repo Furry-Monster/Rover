@@ -1,5 +1,25 @@
 schema_version = 1
 
+[packages."cgltf"]
+version = "1.15"
+repository = "https://github.com/jkuhlmann/cgltf"
+commit = "85cd62382dfea638278962690cf515023f33ed00"
+archive = "https://codeload.github.com/jkuhlmann/cgltf/tar.gz/85cd62382dfea638278962690cf515023f33ed00"
+sha256 = "793aba47e4bbe7a1a4c5822313e0b187c07cdb0a610d1ff65dcbd0619e90a65b"
+path = "vendor/cgltf"
+license = "MIT"
+retained_files = ["cgltf.h", "LICENSE"]
+
+[packages."stb-image"]
+version = "2.34"
+repository = "https://github.com/nothings/stb"
+commit = "6b5799bae8a1fe3792691ef4b72ae26434c3e799"
+archive = "https://codeload.github.com/nothings/stb/tar.gz/6b5799bae8a1fe3792691ef4b72ae26434c3e799"
+sha256 = "87e9ecd2d2e0cb8fa35bf5a93ea6ca3999595ea4f0a4738ed1aac0a34cbd4da9"
+path = "vendor/stb"
+license = "MIT OR Unlicense"
+retained_files = ["stb_image.h", "LICENSE"]
+
 [packages."slang"]
 version = "2026.21"
 repository = "https://github.com/shader-slang/slang"

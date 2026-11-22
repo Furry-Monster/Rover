@@ -119,7 +119,7 @@ Rover/
 │
 ├── main/
 │   ├── builtin_assets/         引擎内置资源（按资源类型组织）
-│   │   └── scenes/demos/      六个 .rscene 示例场景（含默认立方体）
+│   │   └── scenes/demos/      九个 .rscene 示例场景（含静态 GLB）
 │   ├── main.cpp                组合根
 │   └── CMakeLists.txt          → rover (EXECUTABLE)
 │
@@ -552,11 +552,15 @@ Editor 位于 Layer 5，依赖 services 与 modules，以驱动编辑器功能�
 - [x] **modules/serialization/**：JSON / 二进制 (`RBIN`) 序列化 + Asset Registry + 场景往返
 - [x] **modules/serialization/**（mesh/texture）：原生 `MeshData` + 立方体/quad/球面生成器 + GPU `MeshUploader` / `TextureUploader`（GLTF / KTX2 vendoring 推迟到 Phase 3）
 - [x] **main/mesh_demo**：ECS 立方体 + 相机 + 平行光 demo，FrameGraph 驱动
-- [x] **main/builtin_assets/scenes/demos/**：六个 version 2 场景示例（默认立方体、几何体展台、父子层级、深度遮挡、正交建筑、棋盘庭院），通过同一 `--scene` 入口加载，见 [运行说明](../../main/builtin_assets/scenes/demos/README.md)。内置 cube / quad / sphere 使用与外法线一致的三角形绕序，支持背面剔除。
+- [x] **main/builtin_assets/scenes/demos/**：Phase 2 的六个 version 2 场景示例（默认立方体、几何体展台、父子层级、深度遮挡、正交建筑、棋盘庭院），通过同一 `--scene` 入口加载，见 [运行说明](../../main/builtin_assets/scenes/demos/README.md)。内置 cube / quad / sphere 使用与外法线一致的三角形绕序，支持背面剔除。
 - [x] **Phase 2 场景加载闭环**（[ADR-0011](../product/adr/ADR-0011-scene-mesh-resource-paths.md)）：场景 version 2 持久化 `MeshComponent::mesh_asset` 路径，运行时句柄不落盘；serialization 模块中的 `MeshAssetCache` 通过 `GraphicsDevice` 恢复并共享 cube / quad / sphere 缓冲。缓存独占 GPU 缓冲，组件借用句柄，缓存销毁早于设备关闭。加载成功替换目标 World，失败保留原 World；JSON 组件恢复向量与四元数字典。demo 的 `--scene` 文件只在不存在时初始化，渲染实际加载的 World。
 - [ ] **editor/gui/**：ImGui 主循环、Dock、Inspector、Asset Browser（Phase 3）
 - [ ] **editor/cli/**：命令解析、暴露 `import / export / build`（Phase 3）
 - [ ] **tests/services & drivers/**：`GraphicsDevice` mock 已落地 ([tests/services/frame_graph_test.cpp](../../tests/services/frame_graph_test.cpp))；穿过 driver 层的集成测试推迟到有 headless GPU CI
+
+### Phase 3 静态模型资源
+
+按照 [ADR-0019](../product/adr/ADR-0019-static-model-assets.md)，serialization 解析 glTF/GLB 与 PNG/JPEG，缓存共享网格、图片和采样器；scene 持有路径与借用的 runtime surface。AssetRegistry 提供来源/依赖与持久 ID 快照，demo 管理材质绑定并向图声明采样用途。路径、支持范围与重现步骤见 [静态模型资产](STATIC_MODEL_ASSETS.md)。
 
 ### 子系统详细文档
 

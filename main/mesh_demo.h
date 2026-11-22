@@ -19,9 +19,10 @@ namespace rover
         bool        verify_rendering = false;
         bool        resize_test      = false;
         std::string capture_path;
+        std::string asset_registry_path;
     };
 
-    // Loads a persistent ECS scene and resolves its built-in mesh resources.
+    // Loads a persistent ECS scene and resolves builtin/glTF model resources.
     // A missing scene file is initialized with a camera, light and cube. Existing
     // files are preserved. frame_limit == 0 runs until the window closes.
     int run_mesh_demo(GraphicsDevice&        device,

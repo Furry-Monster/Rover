@@ -10,7 +10,7 @@
 |------|------|------|---------|
 | **v0.1.0** | Phase 1 — 核心系统 + Vulkan 三角形 | ✅ Done | 2026-04 |
 | **v0.2.0** | Phase 2 — Frame Graph + ECS 场景 + 资源管线 | ✅ Done | 2026-11-07 |
-| **v0.3.0** | Phase 3 — 编辑器 GUI/CLI + Asset Browser | ⏳ Planned | — |
+| **v0.3.0** | Phase 3 — 编辑器 GUI/CLI + Asset Browser | 🚧 In progress | — |
 | **v0.4.0** | Phase 4 — 物理 / 音频 / 网络服务 | ⏳ Planned | — |
 | **v0.5.0** | Phase 5 — 跨平台铺开（Windows / macOS） | ⏳ Planned | — |
 | **v0.6.0** | Phase 6 — 第二个渲染后端（D3D12 或 Metal） | ⏳ Planned | — |
@@ -103,12 +103,13 @@
 
 退出条件：能用 ECS 描述一个 3D 场景，序列化到磁盘 / 加载回来，跑出至少 1 个 mesh + 1 个 light 的画面。
 
-### Phase 3 — v0.3 (⏳ Planned)
+### Phase 3 — v0.3 (🚧 In progress)
 
 **目标**：编辑器骨架可用，AI Agent 能通过 CLI 完成基本编辑流程。
 
 里程碑：
-- 🎯 资产管线：外部模型/图片导入、材质/纹理持久引用、磁盘 Asset Registry；加载场景时恢复外部 GPU 资源
+- ✅ 首个静态模型闭环：glTF/GLB、PNG/JPEG、基础颜色贴图、多 primitive、节点变换、共享 GPU 缓存、场景持久路径与注册表 JSON 快照，见 [静态模型资产](../dev/STATIC_MODEL_ASSETS.md)
+- 🎯 资产管线后续：编辑器 import/export、独立材质资源、资源扫描与增量导入
 - 🎯 `editor/gui/`：ImGui 主循环 + Dock + Inspector + Asset Browser + Scene Tree
 - 🎯 `editor/cli/`：`import / export / build / run / list` 命令族
 - 🎯 `modules/animation/`：骨骼 + 状态机（无混合树）

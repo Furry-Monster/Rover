@@ -567,3 +567,5 @@ python3 misc/scripts/phase2_gpu_regression.py --exe bin/debug/rover --output-dir
 lint 默认使用 `build/<config>/` 的数据库，`--build-dir` 可指定手工配置的目录。选择编译数据库中的第一方 C/C++ 翻译单元，去重并排除 vendor 与生成文件；头文件随引用它的翻译单元检查。默认读取 `.clang-tidy`，`--checks` 覆盖检查集合，`--fix` 应用修复，任意 clang-tidy 子进程失败使命令返回非零。需要安装 clang-tidy，工具本身使用 Python 标准库。
 
 GPU 脚本需要显示、Vulkan 设备及 Khronos 验证层，保存每项日志、PPM 和 JSON 报告。脚本启用同步验证与 `VK_INSTANCE_LAYERS`，共 13 项，覆盖五个场景、双版本与物理纹理复用、mip/layer 视图及 depth/stencil 平面、120 帧在途运行、缩放、曝光和色调映射，并检查退出码、验证错误、读回完成数和资源池上界。Release 也可通过此环境变量显式启用验证。
+
+静态模型专项 GPU 回归：`python3 misc/scripts/static_asset_gpu_regression.py --exe bin/debug/rover --output-dir /tmp/rover-static-assets-gpu`。覆盖四色纹理、镜像、背包共享、注册表重启和双材质模型，保存日志、PPM 与 JSON 报告。

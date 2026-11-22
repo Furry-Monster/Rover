@@ -275,6 +275,7 @@ PR 引入新代码时**必须**有对应测试，下列情况除外：
 - `tests/services/frame_graph*_test.cpp` — 依赖编译、版本、mip/layer/aspect、访问声明、同步与失败处理
 - `tests/services/transient_resource_pool_test.cpp`、`post_process_pipeline_test.cpp` — 物理复用、在途提交、缓存、失败回滚与后处理
 - `tests/modules/scene*_test.cpp`、`serialization_test.cpp`、`mesh_texture_test.cpp` — 场景、序列化与资源恢复
+- `tests/modules/static_assets_test.cpp` — glTF/GLB、PNG/JPEG、路径、注册表、GPU 缓存共享与失败回滚；固定输入在 tests/fixtures/assets
 - `tests/drivers/vulkan_sync_test.cpp` — Vulkan 访问范围和布局映射，纯 CPU 测试
 - `misc/scripts/tests/` — shader 工具、lint CLI 和 GPU 回归报告的证据检查
 - 真实 GPU 路径通过 `misc/scripts/phase2_gpu_regression.py` 验证，验收结果见 [Phase 2](../dev/PHASE2_ACCEPTANCE.md)，自动化 CI 接入列为后续工作

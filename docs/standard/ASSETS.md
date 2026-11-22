@@ -10,12 +10,12 @@
 | 资源类别 | 源格式与目标格式 | 运行时路径 | 实现与规划 |
 |----------|------------------|------------|------------|
 | **Shader** | Slang `.slang` / HLSL `.hlsl` → SPIR-V | 本地构建的 Slang 编译器生成内联 C++ 头文件 | Vulkan 已实现，其他后端按 ADR-0007 推进 |
-| **Texture** | 目标源格式为 PNG / JPG / TGA / EXR，中间格式为 KTX2 / DDS / `.rtex` | 当前由内存纹理数据上传 GPU | 上传已实现，外部文件导入待完成 |
-| **Model / Mesh** | 目标源格式为 GLTF / GLB，FBX 待评估；中间格式为 `.rmesh` | 当前生成内置网格并上传 GPU | 内置 cube / quad / sphere 已实现，外部模型导入待完成 |
+| **Texture** | 目标源格式为 PNG / JPG / TGA / EXR，中间格式为 KTX2 / DDS / `.rtex` | 当前由内存纹理数据上传 GPU | PNG/JPEG 与 glTF 内嵌基础颜色图片已接入；压缩纹理管线待完成 |
+| **Model / Mesh** | 目标源格式为 GLTF / GLB，FBX 待评估；中间格式为 `.rmesh` | 内置几何体与静态 glTF/GLB 上传 GPU | 多 primitive、节点变换与缓存已接入；编辑器导入待完成 |
 | **Audio** | WAV / OGG / MP3 | 直接读取短音、流式读取长音，解码为 PCM 后混音 | Phase 4 规划 |
 | **Font** | TTF / OTF → MSDF atlas 或 bitmap atlas | 纹理与 glyph 元数据 | Phase 3 规划 |
 | **Scene** | `.rscene` JSON 与 RBIN 二进制 | 加载 World 并恢复资源引用 | 已实现，见 [场景加载](../dev/SCENE_LOADING.md) |
-| **Material** | 目标为 `.rmat` 文本资源 | demo 当前使用固定材质 | 材质资源工作流待完成 |
+| **Material** | 目标为 `.rmat` 文本资源 | 基础颜色因子与贴图材质 | glTF 材质已接入；独立材质资源工作流待完成 |
 | **Animation** | GLTF 内嵌或 `.ranim` 二进制 | 解析动画资源 | Phase 3 规划 |
 
 
@@ -47,13 +47,13 @@
 
 [`main/builtin_assets/`](../../main/builtin_assets/README.md) 是引擎内置资源的统一存放位置，按资源类型组织。场景放在 `scenes/` 下，示例场景集中于 `scenes/demos/`；后续模型、纹理、材质、字体、音频分别放入 `models/`、`textures/`、`materials/`、`fonts/`、`audio/`，在加入对应资源时创建目录。
 
-当前六个 Phase 2 示例场景通过 `--scene main/builtin_assets/scenes/demos/<name>.rscene` 加载，见 [运行说明](../../main/builtin_assets/scenes/demos/README.md)。
+当前九个示例场景通过 `--scene main/builtin_assets/scenes/demos/<name>.rscene` 加载，见 [运行说明](../../main/builtin_assets/scenes/demos/README.md)。
 
 当前参与编译的 shader 源文件位于 `main/builtin_assets/shaders/`，其编译流程见下文。
 
 ### 2.3 资产虚拟路径（计划）
 
-Phase 2 的 [F-111](../product/REQUIREMENTS.md) 已提供 FileAccess/DirAccess 与 Linux 文件系统实现，场景使用实际文件路径，内置网格使用注册的稳定路径。资产虚拟路径解析随 Phase 3 的资产管线建设，目标协议为：
+Phase 2 的 [F-111](../product/REQUIREMENTS.md) 已提供 FileAccess/DirAccess 与 Linux 文件系统实现，场景使用实际文件路径，内置网格使用注册的稳定路径。AssetPaths 已解析 engine:// 与 res://，默认分别对应 main/builtin_assets 与项目根；user:// 后续接入。当前协议与目标如下：
 
 
 | 协议          | 解析到                   |
@@ -211,9 +211,11 @@ skeleton    (可选)
 
 ---
 
-## 6. Asset Registry（计划）
+## 6. Asset Registry
 
-### 6.1 概念
+当前实现见 [静态模型资产](../dev/STATIC_MODEL_ASSETS.md)。AssetRegistry 提供 ID/路径/来源/依赖和 JSON save/load；demo 通过 `--asset-registry <path>` 显式加载与保存快照。以下 UUID、编辑器扫描和双向依赖查询作为后续工作。
+
+### 6.1 目标
 
 每个项目维护一个 **Asset Registry**：
 

@@ -14,9 +14,11 @@
 #include "modules/scene/components/transform_component.h"
 #include "modules/scene/scene_tree.h"
 #include "modules/scene/world.h"
+#include "modules/serialization/asset_registry.h"
 #include "modules/serialization/mesh_asset_cache.h"
 #include "modules/serialization/mesh_data.h"
 #include "modules/serialization/scene_serializer.h"
+#include "modules/serialization/texture_uploader.h"
 #include "platform/linux/event_pump.h"
 #include "platform/linux/time_source.h"
 #include "platform/linux/window.h"
@@ -30,7 +32,9 @@
 #include "shaders/tone_map_frag.spv.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
+#include <map>
 #include <unordered_map>
 #include <vector>
 
@@ -65,22 +69,38 @@ namespace rover
         {
             explicit DemoResources(GraphicsDevice& graphics) : device(graphics), post(graphics) {}
 
-            DemoResources(const DemoResources&)                   = delete;
-            DemoResources&        operator=(const DemoResources&) = delete;
-            GraphicsDevice&       device;
-            PostProcessPipeline   post;
-            ShaderHandle          mesh_vs         = INVALID_HANDLE;
-            ShaderHandle          mesh_fs         = INVALID_HANDLE;
-            BindGroupLayoutHandle bgl             = INVALID_HANDLE;
-            PipelineLayoutHandle  pipeline_layout = INVALID_HANDLE;
-            PipelineHandle        pipeline        = INVALID_HANDLE;
+            DemoResources(const DemoResources&)                                                                = delete;
+            DemoResources&                                                     operator=(const DemoResources&) = delete;
+            GraphicsDevice&                                                    device;
+            PostProcessPipeline                                                post;
+            ShaderHandle                                                       mesh_vs         = INVALID_HANDLE;
+            ShaderHandle                                                       mesh_fs         = INVALID_HANDLE;
+            BindGroupLayoutHandle                                              bgl             = INVALID_HANDLE;
+            BindGroupLayoutHandle                                              material_bgl    = INVALID_HANDLE;
+            PipelineLayoutHandle                                               pipeline_layout = INVALID_HANDLE;
+            std::array<PipelineHandle, 4>                                      pipelines{};
+            TextureGpuHandles                                                  white;
+            std::map<std::pair<TextureHandle, SamplerHandle>, BindGroupHandle> material_groups;
+
+            BindGroupHandle material_group(const MeshSurface& surface) const
+            {
+                return material_groups.at({surface.albedo_texture ? surface.albedo_texture : white.texture,
+                                           surface.albedo_sampler ? surface.albedo_sampler : white.sampler});
+            }
 
             ~DemoResources()
             {
                 device.wait_idle();
-                if (pipeline)
+                for (const auto& [key, group] : material_groups)
                 {
-                    device.destroy_pipeline(pipeline);
+                    device.destroy_bind_group(group);
+                }
+                for (auto pipeline : pipelines)
+                {
+                    if (pipeline)
+                    {
+                        device.destroy_pipeline(pipeline);
+                    }
                 }
                 post.shutdown(); // Releases cached camera/image bindings before layouts.
                 if (pipeline_layout)
@@ -91,6 +111,11 @@ namespace rover
                 {
                     device.destroy_bind_group_layout(bgl);
                 }
+                if (material_bgl)
+                {
+                    device.destroy_bind_group_layout(material_bgl);
+                }
+                TextureUploader::destroy(device, white);
                 if (mesh_fs)
                 {
                     device.destroy_shader(mesh_fs);
@@ -122,12 +147,16 @@ namespace rover
             BindGroupLayoutDesc layout{};
             layout.entries = {{0, BindingType::UniformBuffer, ShaderStage::Vertex}};
             d.bgl          = device.create_bind_group_layout(layout);
-            if (!d.mesh_vs || !d.mesh_fs || !d.bgl)
+            layout.entries = {{0, BindingType::SampledTexture, ShaderStage::Fragment},
+                              {1, BindingType::Sampler, ShaderStage::Fragment}};
+            d.material_bgl = device.create_bind_group_layout(layout);
+            d.white        = TextureUploader::upload(device, make_solid_rgba(1, 1, 255, 255, 255));
+            if (!d.mesh_vs || !d.mesh_fs || !d.bgl || !d.material_bgl || !d.white.texture)
             {
                 return false;
             }
             PipelineLayoutDesc pipeline_layout{};
-            pipeline_layout.bind_group_layouts = {d.bgl};
+            pipeline_layout.bind_group_layouts = {d.bgl, d.material_bgl};
             pipeline_layout.push_constants     = {
                 {ShaderStage::Vertex | ShaderStage::Fragment, 0, sizeof(MeshPushConstants)}};
             d.pipeline_layout = device.create_pipeline_layout(pipeline_layout);
@@ -146,12 +175,75 @@ namespace rover
             gp.depth_write_enable = true;
             gp.depth_compare_op   = CompareOp::Less;
             VertexBinding vertex{};
-            vertex.binding     = 0;
-            vertex.stride      = sizeof(MeshVertex);
-            vertex.attributes  = {{0, Format::R32G32B32_SFLOAT, 0}, {1, Format::R32G32B32_SFLOAT, 12}};
+            vertex.binding    = 0;
+            vertex.stride     = sizeof(MeshVertex);
+            vertex.attributes = {
+                {0, Format::R32G32B32_SFLOAT, 0}, {1, Format::R32G32B32_SFLOAT, 12}, {2, Format::R32G32_SFLOAT, 24}};
             gp.vertex_bindings = {vertex};
-            d.pipeline         = device.create_graphics_pipeline(gp);
-            return d.pipeline != INVALID_HANDLE;
+            for (usize i = 0; i < d.pipelines.size(); ++i)
+            {
+                gp.cull_mode   = i >= 2 ? CullMode::None : CullMode::Back;
+                gp.front_face  = (i & 1) ? FrontFace::Clockwise : FrontFace::CounterClockwise;
+                d.pipelines[i] = device.create_graphics_pipeline(gp);
+                if (!d.pipelines[i])
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        template <typename Fn>
+        void each_surface(World& world, Fn&& fn)
+        {
+            world.each<TransformComponent, MeshComponent>([&](auto entity, TransformComponent&, MeshComponent& mesh) {
+                if (mesh.surfaces.empty())
+                {
+                    fn(entity, static_cast<const MeshSurface&>(mesh));
+                }
+                else
+                {
+                    for (const auto& surface : mesh.surfaces)
+                    {
+                        fn(entity, surface);
+                    }
+                }
+            });
+        }
+
+        bool prepare_materials(GraphicsDevice& device, DemoResources& demo, World& world)
+        {
+            bool ready = true;
+            each_surface(world, [&](auto, const MeshSurface& surface) {
+                const auto texture = surface.albedo_texture ? surface.albedo_texture : demo.white.texture;
+                const auto sampler = surface.albedo_sampler ? surface.albedo_sampler : demo.white.sampler;
+                const auto key     = std::make_pair(texture, sampler);
+                if (demo.material_groups.contains(key))
+                {
+                    return;
+                }
+                BindGroupDesc desc{};
+                desc.layout = demo.material_bgl;
+                BindGroupEntry image{};
+                image.binding = 0;
+                image.type    = BindingType::SampledTexture;
+                image.texture = texture;
+                BindGroupEntry sampling{};
+                sampling.binding = 1;
+                sampling.type    = BindingType::Sampler;
+                sampling.sampler = sampler;
+                desc.entries     = {image, sampling};
+                const auto group = device.create_bind_group(desc);
+                if (!group)
+                {
+                    ready = false;
+                }
+                else
+                {
+                    demo.material_groups.emplace(key, group);
+                }
+            });
+            return ready;
         }
 
         bool verify_pixels(const std::vector<u8>& pixels, const MeshDemoOptions& options)
@@ -267,7 +359,9 @@ namespace rover
                       u32                    frame_limit,
                       const MeshDemoOptions& options)
     {
-        DemoResources demo{device};
+        World          world;
+        MeshAssetCache meshes(device); // Outlives material bindings and the graph's pool.
+        DemoResources  demo{device};
         if (!create_static_resources(device, demo, options))
         {
             ROVER_LOG_ERROR("Failed to create scene render resources");
@@ -288,14 +382,29 @@ namespace rover
                 return 1;
             }
         }
-        World          world;
-        MeshAssetCache meshes(device);
+        auto& registry = AssetRegistry::get();
+        if (!options.asset_registry_path.empty() && directory->file_exists(options.asset_registry_path) &&
+            !registry.load(options.asset_registry_path))
+        {
+            ROVER_LOG_ERROR("Cannot load asset registry '{}'", options.asset_registry_path);
+            return 1;
+        }
         if (!SceneSerializer::load_json(scene_path, world) || !meshes.resolve(world))
         {
             ROVER_LOG_ERROR("Failed to load scene '{}'", scene_path);
             return 1;
         }
         ROVER_LOG_INFO("Loaded scene '{}' ({} entities)", scene_path, world.entity_count());
+        if (!prepare_materials(device, demo, world))
+        {
+            return 1;
+        }
+        ROVER_LOG_INFO("Asset cache ready: {} unique assets", meshes.size());
+        if (!options.asset_registry_path.empty() && !registry.save(options.asset_registry_path))
+        {
+            ROVER_LOG_ERROR("Cannot save asset registry '{}'", options.asset_registry_path);
+            return 1;
+        }
         auto& service = GraphicsService::get();
         service.bind_device(&device);
 
@@ -373,8 +482,9 @@ namespace rover
             camera_binding.entry.buffer_size = sizeof(CameraUbo);
             camera_binding.resource          = camera_id;
             const auto camera_group          = graph.create_bind_group(demo.bgl, {camera_binding});
-            std::unordered_map<BufferHandle, RenderResourceId> mesh_resources;
-            const bool                                         added = demo.post.add_passes(
+            std::unordered_map<BufferHandle, RenderResourceId>  mesh_resources;
+            std::unordered_map<TextureHandle, RenderResourceId> sampled_images;
+            const bool                                          added = demo.post.add_passes(
                 graph,
                 screen,
                 [&](PassBuilder& builder) {
@@ -391,47 +501,59 @@ namespace rover
                         }
                         builder.read(it->second, access);
                     };
-                    world.each<MeshComponent>([&](auto, MeshComponent& mesh) {
+                    each_surface(world, [&](auto, const MeshSurface& mesh) {
                         read_mesh_buffer(mesh.vertex_buffer, ResourceAccess::VertexRead);
                         read_mesh_buffer(mesh.index_buffer, ResourceAccess::IndexRead);
+                        const auto texture  = mesh.albedo_texture ? mesh.albedo_texture : demo.white.texture;
+                        auto [it, inserted] = sampled_images.try_emplace(texture, INVALID_RESOURCE_ID);
+                        if (inserted)
+                        {
+                            it->second = graph.import_texture("albedo",
+                                                              texture,
+                                                              Format::R8G8B8A8_SRGB,
+                                                              mesh.albedo_texture ? mesh.albedo_width : 1,
+                                                              mesh.albedo_texture ? mesh.albedo_height : 1);
+                        }
+                        builder.read(it->second, ResourceAccess::ShaderRead);
                     });
                 },
                 [&](PassExecuteContext& ctx) {
-                    ctx.device.cmd_bind_pipeline(ctx.cmd, demo.pipeline);
                     ctx.device.cmd_set_viewport(ctx.cmd,
                                                 {0.0f, 0.0f, static_cast<f32>(width), static_cast<f32>(height)});
                     ctx.device.cmd_set_scissor(ctx.cmd, {0, 0, width, height});
-                    ctx.device.cmd_bind_group(ctx.cmd, 0, ctx.graph.bind_group(camera_group));
-                    world.each<TransformComponent, MeshComponent>(
-                        [&](auto entity, TransformComponent&, MeshComponent& mesh) {
-                            if (!mesh.vertex_buffer)
-                            {
-                                return;
-                            }
-                            MeshPushConstants pc{};
-                            pc.world       = SceneTree::world_matrix(world, entity);
-                            pc.light_dir   = {light_dir.x(), light_dir.y(), light_dir.z(), 0.0f};
-                            pc.light_color = {light_color.x() * light_intensity,
-                                              light_color.y() * light_intensity,
-                                              light_color.z() * light_intensity,
-                                              0.15f};
-                            pc.albedo      = {0.85f, 0.65f, 0.4f, 1.0f};
-                            ctx.device.cmd_push_constants(ctx.cmd,
-                                                          demo.pipeline_layout,
-                                                          ShaderStage::Vertex | ShaderStage::Fragment,
-                                                          &pc,
-                                                          sizeof(pc));
-                            ctx.device.cmd_bind_vertex_buffer(ctx.cmd, mesh.vertex_buffer, 0, 0);
-                            if (mesh.index_buffer)
-                            {
-                                ctx.device.cmd_bind_index_buffer(ctx.cmd, mesh.index_buffer, mesh.index_type, 0);
-                                ctx.device.cmd_draw_indexed(ctx.cmd, mesh.index_count, 1, 0, 0, 0);
-                            }
-                            else
-                            {
-                                ctx.device.cmd_draw(ctx.cmd, mesh.vertex_count, 1, 0, 0);
-                            }
-                        });
+                    each_surface(world, [&](auto entity, const MeshSurface& mesh) {
+                        if (!mesh.vertex_buffer)
+                        {
+                            return;
+                        }
+                        MeshPushConstants pc{};
+                        pc.world             = SceneTree::world_matrix(world, entity) * mesh.local_transform;
+                        const usize pipeline = (mesh.double_sided ? 2 : 0) + (pc.world.determinant() < 0 ? 1 : 0);
+                        ctx.device.cmd_bind_pipeline(ctx.cmd, demo.pipelines[pipeline]);
+                        ctx.device.cmd_bind_group(ctx.cmd, 0, ctx.graph.bind_group(camera_group));
+                        ctx.device.cmd_bind_group(ctx.cmd, 1, demo.material_group(mesh));
+                        pc.light_dir   = {light_dir.x(), light_dir.y(), light_dir.z(), 0.0f};
+                        pc.light_color = {light_color.x() * light_intensity,
+                                          light_color.y() * light_intensity,
+                                          light_color.z() * light_intensity,
+                                          0.15f};
+                        pc.albedo      = mesh.base_color;
+                        ctx.device.cmd_push_constants(ctx.cmd,
+                                                      demo.pipeline_layout,
+                                                      ShaderStage::Vertex | ShaderStage::Fragment,
+                                                      &pc,
+                                                      sizeof(pc));
+                        ctx.device.cmd_bind_vertex_buffer(ctx.cmd, mesh.vertex_buffer, 0, 0);
+                        if (mesh.index_buffer)
+                        {
+                            ctx.device.cmd_bind_index_buffer(ctx.cmd, mesh.index_buffer, mesh.index_type, 0);
+                            ctx.device.cmd_draw_indexed(ctx.cmd, mesh.index_count, 1, 0, 0, 0);
+                        }
+                        else
+                        {
+                            ctx.device.cmd_draw(ctx.cmd, mesh.vertex_count, 1, 0, 0);
+                        }
+                    });
                 },
                 {options.exposure, options.tone_mapping});
             const bool ready = added && graph.compile() && demo.post.prepare_resources(graph);
