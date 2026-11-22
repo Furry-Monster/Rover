@@ -27,6 +27,7 @@
 | [ADR-0017](ADR-0017-frame-graph-transient-resources.md) | Frame Graph 瞬态资源与提交完成回收 | Accepted | 2026-11-07 |
 | [ADR-0018](ADR-0018-texture-subresources.md) | 纹理子资源访问、视图与同步 | Accepted | 2026-11-07 |
 | [ADR-0019](ADR-0019-static-model-assets.md) | 静态 glTF 模型、贴图与持久资产引用 | Accepted | 2026-11-22 |
+| [ADR-0020](ADR-0020-editor-camera-navigation.md) | 独立编辑相机与视口输入 | Accepted | 2026-11-22 |
 
 ---
 

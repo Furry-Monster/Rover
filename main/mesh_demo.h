@@ -18,6 +18,8 @@ namespace rover
         bool        tone_mapping     = true;
         bool        verify_rendering = false;
         bool        resize_test      = false;
+        bool        editor_camera    = false;
+        bool        verify_camera    = false;
         std::string capture_path;
         std::string asset_registry_path;
     };

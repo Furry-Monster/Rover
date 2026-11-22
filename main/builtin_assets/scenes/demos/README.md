@@ -47,6 +47,16 @@ cp main/builtin_assets/scenes/demos/hierarchy.rscene /tmp/my-hierarchy.rscene
 
 静态模型与注册表的运行方式见 [STATIC_MODEL_ASSETS.md](../../../../docs/dev/STATIC_MODEL_ASSETS.md)。
 
+## 交互查看
+
+附加 `--camera editor` 开启编辑相机：
+
+```bash
+bin/debug/rover --scene main/builtin_assets/scenes/demos/highway_camp.rscene --camera editor
+```
+
+Alt + 左键环绕，中键平移，滚轮缩放；右键观察并配合 WASD/QE 移动。P 切换投影，Home 复位。完整操作见 [编辑相机](../../../../docs/dev/EDITOR_CAMERA.md)。
+
 ## 公路营地
 
 ```bash

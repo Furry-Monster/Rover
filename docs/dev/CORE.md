@@ -28,7 +28,7 @@
 
 `core/` 是 Rover 引擎的 **Layer 1**，为整个引擎提供基础设施。它 **只依赖** `vendor/` 中的第三方库（spdlog、EnTT），**绝不** 依赖 `drivers/`、`services/`、`modules/` 或 `editor/`。
 
-Core 包含 7 个子系统：
+Core 的主要子系统：
 
 | 子系统 | 目录 | 职责 |
 |--------|------|------|
@@ -36,6 +36,7 @@ Core 包含 7 个子系统：
 | **数学** | `core/math/` | 向量、矩阵、四元数、AABB、变换（手写，列主序，Vulkan NDC Z∈[0,1]） |
 | **分配器** | `core/allocator/` | 线性分配器、池分配器、Arena 分配器 |
 | **事件** | `core/event/` | Delegate、Signal、EventBus |
+| **输入载荷** | `core/input/` | 平台无关的 KeyCode、鼠标、窗口与焦点事件，见 [平台输入](PLATFORM.md#4-输入事件--input_eventsh) |
 | **任务** | `core/task/` | 基于 std::jthread 的 Job System（work-stealing） |
 | **对象模型** | `core/object/` | Object 基类、ClassDB 反射注册、RefCounted |
 | **图形抽象** | `core/graphics/` | GraphicsDevice 纯虚接口、GPU 资源句柄与描述符 |
@@ -79,6 +80,9 @@ core/
 │   ├── event_bus.{h,cpp}               类型键控事件总线
 │   └── event.h                         伞形头文件
 │
+├── input/
+│   └── input_events.h                  输入事件 POD 与按键枚举
+│
 ├── task/
 │   ├── thread_safe_queue.h             线程安全 MPMC 队列
 │   ├── work_stealing_queue.h           互斥保护的有界工作窃取双端队列
@@ -101,7 +105,7 @@ core/
     └── graphics.h                      伞形头文件
 ```
 
-共 **45 个文件**（35 个 `.h` + 10 个 `.cpp`）。
+当前文件以 `rg --files core` 查询。
 
 ---
 

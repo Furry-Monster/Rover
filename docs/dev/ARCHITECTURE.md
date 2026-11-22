@@ -65,6 +65,7 @@ Rover/
 ├── core/                       Layer 1
 │   ├── allocator/              线性 / 池 / 栈 / Arena 分配器
 │   ├── event/                  事件总线、信号槽、Delegate
+│   ├── input/                  平台无关的输入事件载荷
 │   ├── math/                   向量、矩阵、四元数、AABB、变换
 │   ├── object/                 Object、ClassDB、反射
 │   ├── task/                   Job system、Task graph、协程原语
@@ -112,6 +113,7 @@ Rover/
 │   └── CMakeLists.txt          → rover_modules / Rover::Modules
 │
 ├── editor/                     Layer 5
+│   ├── viewport/               编辑相机、输入状态与鼠标捕获适配
 │   ├── gui/                    ImGui 视觉编辑器
 │   ├── cli/                    结构化命令行 (AI 友好)
 │   ├── register_editor_types.{h,cpp}
@@ -230,6 +232,7 @@ graph LR
 | `rover_services` | `Rover::Services` | STATIC | [services/CMakeLists.txt](../../services/CMakeLists.txt) |
 | `rover_module_<name>` | — | STATIC | `modules/<name>/CMakeLists.txt` |
 | `rover_modules` | `Rover::Modules` | STATIC | [modules/CMakeLists.txt](../../modules/CMakeLists.txt) |
+| `rover_editor_viewport` | `Rover::EditorViewport` | STATIC | [editor/viewport/CMakeLists.txt](../../editor/viewport/CMakeLists.txt) |
 | `rover_editor_gui` | — | STATIC | [editor/gui/CMakeLists.txt](../../editor/gui/CMakeLists.txt) |
 | `rover_editor_cli` | — | STATIC | [editor/cli/CMakeLists.txt](../../editor/cli/CMakeLists.txt) |
 | `rover_editor` | `Rover::Editor` | STATIC | [editor/CMakeLists.txt](../../editor/CMakeLists.txt) |
@@ -561,6 +564,10 @@ Editor 位于 Layer 5，依赖 services 与 modules，以驱动编辑器功能�
 ### Phase 3 静态模型资源
 
 按照 [ADR-0019](../product/adr/ADR-0019-static-model-assets.md)，serialization 解析 glTF/GLB 与 PNG/JPEG，缓存共享网格、图片和采样器；scene 持有路径与借用的 runtime surface。AssetRegistry 提供来源/依赖与持久 ID 快照，demo 管理材质绑定并向图声明采样用途。路径、支持范围与重现步骤见 [静态模型资产](STATIC_MODEL_ASSETS.md)。
+
+### Phase 3 编辑相机
+
+按照 [ADR-0020](../product/adr/ADR-0020-editor-camera-navigation.md)，core 定义输入载荷，platform 翻译原生事件并实现相对鼠标模式，editor/viewport 维护独立于 World 的编辑取景。main 装配相机与输入，沿用现有渲染图；操作和验证见 [编辑相机](EDITOR_CAMERA.md)。
 
 ### 子系统详细文档
 

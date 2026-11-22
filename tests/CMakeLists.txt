@@ -39,6 +39,14 @@ set_target_properties(rover_tests PROPERTIES
 
 add_test(NAME rover_tests COMMAND rover_tests)
 
+if (ROVER_EDITOR)
+    target_link_libraries(rover_tests PRIVATE Rover::EditorViewport)
+    target_compile_definitions(rover_tests PRIVATE ROVER_TEST_EDITOR_VIEWPORT=1)
+endif ()
+if (ROVER_PLATFORM STREQUAL "linux")
+    target_link_libraries(rover_tests PRIVATE SDL3::SDL3)
+endif ()
+
 find_program(ROVER_TEST_PYTHON NAMES python3 python REQUIRED)
 add_test(NAME rover_script_tests
     COMMAND "${ROVER_TEST_PYTHON}" -m unittest discover

@@ -37,6 +37,16 @@ namespace rover
         [[nodiscard]] virtual u32 get_width() const  = 0;
         [[nodiscard]] virtual u32 get_height() const = 0;
 
+        // Input coordinates use logical units; rendering uses drawable pixels.
+        virtual void get_logical_size(u32& width, u32& height) const
+        {
+            width  = get_width();
+            height = get_height();
+        }
+
+        // Optional pointer capability. Disabling is valid on every backend.
+        virtual bool set_relative_mouse_mode(bool enabled) { return !enabled; }
+
         // True after the user requested window close (e.g. clicked the X).
         [[nodiscard]] virtual bool should_close() const = 0;
     };

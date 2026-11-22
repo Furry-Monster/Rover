@@ -116,6 +116,7 @@ namespace rover
         Comma,
         Period,
         Slash,
+        Count,
     };
 
     enum class MouseButton : u8
@@ -149,6 +150,7 @@ namespace rover
 
     struct MouseMoveEvent
     {
+        // Logical window coordinates, including relative-mode deltas.
         f32 x;
         f32 y;
         f32 dx;

@@ -1,5 +1,11 @@
 #include "main/mesh_demo.h"
 
+#ifdef ROVER_EDITOR_BUILD
+    #include "editor/viewport/editor_camera.h"
+    #include "main/editor_camera_verifier.h"
+    #include "platform/linux/linux_platform.h"
+#endif
+
 #include "core/log/log.h"
 #include "core/math/mat4.h"
 #include "core/math/quat.h"
@@ -35,6 +41,7 @@
 #include <array>
 #include <cmath>
 #include <map>
+#include <memory>
 #include <unordered_map>
 #include <vector>
 
@@ -419,6 +426,29 @@ namespace rover
             }
         } binding{service};
 
+#ifdef ROVER_EDITOR_BUILD
+        EventBus                              camera_test_events;
+        std::unique_ptr<EditorCamera>         editor_camera;
+        EditorMouseCapture                    mouse_capture(window);
+        std::unique_ptr<EditorCameraVerifier> camera_verifier;
+        if (options.editor_camera)
+        {
+            auto& events  = options.verify_camera ? camera_test_events : LinuxPlatform::get().events();
+            editor_camera = std::make_unique<EditorCamera>(events);
+            if (!editor_camera->initialize_from_scene(world))
+            {
+                ROVER_LOG_ERROR("Cannot initialize editor camera from scene");
+                return 1;
+            }
+            if (options.verify_camera)
+            {
+                camera_verifier = std::make_unique<EditorCameraVerifier>(events, world);
+            }
+            ROVER_LOG_INFO("Editor camera: Alt+LMB orbit, MMB pan, RMB+WASD/QE fly, Shift fast, wheel zoom, P "
+                           "projection, Home reset, Esc release");
+        }
+#endif
+
         u32             rendered_frames = 0;
         u32             initial_width   = 0;
         u32             initial_height  = 0;
@@ -427,6 +457,28 @@ namespace rover
         {
             pump.poll();
             time.tick();
+#ifdef ROVER_EDITOR_BUILD
+            if (editor_camera)
+            {
+                u32 logical_width = 0, logical_height = 0;
+                window.get_logical_size(logical_width, logical_height);
+                editor_camera->set_viewport(logical_width, logical_height);
+                if (camera_verifier)
+                {
+                    camera_verifier->before_update(rendered_frames);
+                }
+                editor_camera->update(camera_verifier ? 1.0f / 60.0f : static_cast<f32>(time.delta_seconds()));
+                if (camera_verifier)
+                {
+                    camera_verifier->after_update(rendered_frames);
+                }
+                else if (!mouse_capture.synchronize(editor_camera->wants_mouse_capture()))
+                {
+                    ROVER_LOG_WARN("Editor camera: cannot change relative mouse mode; navigation canceled");
+                    editor_camera->cancel_navigation();
+                }
+            }
+#endif
             if (!device.begin_frame())
             {
                 continue;
@@ -452,15 +504,23 @@ namespace rover
             ubo.projection    = Mat4::perspective(1.0472f, aspect, 0.1f, 100.0f);
             bool found_camera = false;
             world.each<CameraComponent, TransformComponent>(
-                [&](auto entity, CameraComponent& component, TransformComponent&) {
+                [&](auto entity, const CameraComponent& component, TransformComponent&) {
                     if (component.primary && !found_camera)
                     {
-                        found_camera           = true;
-                        component.aspect_ratio = aspect;
-                        ubo.projection         = component.projection_matrix();
-                        ubo.view               = SceneTree::world_matrix(world, entity).inverse();
+                        found_camera                 = true;
+                        auto viewport_camera         = component;
+                        viewport_camera.aspect_ratio = aspect;
+                        ubo.projection               = viewport_camera.projection_matrix();
+                        ubo.view                     = SceneTree::world_matrix(world, entity).inverse();
                     }
                 });
+#ifdef ROVER_EDITOR_BUILD
+            if (editor_camera)
+            {
+                ubo.view       = editor_camera->view_matrix();
+                ubo.projection = editor_camera->projection_matrix(aspect);
+            }
+#endif
             Vector3 light_dir{0.0f, -1.0f, 0.0f};
             Vector3 light_color{1.0f, 1.0f, 1.0f};
             f32     light_intensity = 1.0f;
@@ -578,6 +638,13 @@ namespace rover
                 {
                     return 1;
                 }
+#ifdef ROVER_EDITOR_BUILD
+                if (camera_verifier &&
+                    !camera_verifier->verify_frame(rendered_frames, *editor_camera, aspect, last_pixels))
+                {
+                    return 1;
+                }
+#endif
             }
             ++rendered_frames;
             if (options.resize_test && rendered_frames == 2)
@@ -590,6 +657,12 @@ namespace rover
                 }
             }
         }
+#ifdef ROVER_EDITOR_BUILD
+        if (camera_verifier && !camera_verifier->finish(world))
+        {
+            return 1;
+        }
+#endif
         if (options.resize_test && (demo.post.generation() < 2 ||
                                     (demo.post.width() == initial_width && demo.post.height() == initial_height)))
         {

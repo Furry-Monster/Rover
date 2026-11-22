@@ -276,6 +276,8 @@ PR 引入新代码时**必须**有对应测试，下列情况除外：
 - `tests/services/transient_resource_pool_test.cpp`、`post_process_pipeline_test.cpp` — 物理复用、在途提交、缓存、失败回滚与后处理
 - `tests/modules/scene*_test.cpp`、`serialization_test.cpp`、`mesh_texture_test.cpp` — 场景、序列化与资源恢复
 - `tests/modules/static_assets_test.cpp` — glTF/GLB、PNG/JPEG、路径、注册表、GPU 缓存共享与失败回滚；固定输入在 tests/fixtures/assets
+- `tests/editor/editor_camera_test.cpp` — 编辑相机数学、输入状态和生命周期；需要 `ROVER_EDITOR=ON`
+- `tests/platform/input_event_test.cpp` — SDL dummy 窗口下的事件翻译；相机真实 GPU 回放使用 `misc/scripts/editor_camera_gpu_regression.py`，见 [编辑相机](../dev/EDITOR_CAMERA.md)
 - `tests/drivers/vulkan_sync_test.cpp` — Vulkan 访问范围和布局映射，纯 CPU 测试
 - `misc/scripts/tests/` — shader 工具、lint CLI 和 GPU 回归报告的证据检查
 - 真实 GPU 路径通过 `misc/scripts/phase2_gpu_regression.py` 验证，验收结果见 [Phase 2](../dev/PHASE2_ACCEPTANCE.md)，自动化 CI 接入列为后续工作
@@ -288,7 +290,7 @@ PR 引入新代码时**必须**有对应测试，下列情况除外：
 cmake -S . -B build/sanitizers -G Ninja -DCMAKE_BUILD_TYPE=Debug \
   -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ \
   -DROVER_ENABLE_ASAN=ON -DROVER_ENABLE_UBSAN=ON \
-  -DROVER_OUTPUT_ROOT="$PWD/build/sanitizers/bin" -DROVER_EDITOR=OFF
+  -DROVER_OUTPUT_ROOT="$PWD/build/sanitizers/bin" -DROVER_EDITOR=ON
 cmake --build build/sanitizers --target rover_tests -j4
 ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 \
   ctest --test-dir build/sanitizers --output-on-failure

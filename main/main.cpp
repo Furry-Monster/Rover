@@ -319,6 +319,7 @@ namespace rover
                           "Mesh: --exposure positive-value --tone-map reinhard|none\n"
                           "      --verify-rendering --capture path.ppm --resize-test\n"
                           "      --asset-registry path.json\n"
+                          "      --camera scene|editor --verify-camera (8+ frames)\n"
                           "resize-test defaults to 8 frames and requires at least 6.");
                 return 0;
             }
@@ -332,8 +333,14 @@ namespace rover
                 options.resize_test = true;
                 continue;
             }
+            if (arg == "--verify-camera")
+            {
+                options.verify_camera    = true;
+                options.verify_rendering = true;
+                continue;
+            }
             if ((arg != "--demo" && arg != "--scene" && arg != "--frames" && arg != "--exposure" &&
-                 arg != "--tone-map" && arg != "--capture" && arg != "--asset-registry") ||
+                 arg != "--tone-map" && arg != "--capture" && arg != "--asset-registry" && arg != "--camera") ||
                 i + 1 >= argc)
             {
                 std::fprintf(stderr, "Unknown option or missing value: %s\n", argv[i]);
@@ -357,6 +364,15 @@ namespace rover
                     return 1;
                 }
                 scene_path = value;
+            }
+            else if (arg == "--camera")
+            {
+                if (value != "scene" && value != "editor")
+                {
+                    std::fputs("--camera requires scene or editor\n", stderr);
+                    return 1;
+                }
+                options.editor_camera = value == "editor";
             }
             else if (arg == "--exposure")
             {
@@ -402,10 +418,21 @@ namespace rover
                 }
             }
         }
-        if (demo_name != "mesh" && (options.verify_rendering || options.resize_test || !options.capture_path.empty() ||
-                                    options.exposure != 1.0f || !options.tone_mapping))
+        if (options.verify_camera)
         {
-            std::fputs("Post-processing options apply to the mesh demo\n", stderr);
+            options.editor_camera = true;
+        }
+#ifndef ROVER_EDITOR_BUILD
+        if (options.editor_camera)
+        {
+            std::fputs("--camera editor requires a build with ROVER_EDITOR=ON\n", stderr);
+            return 1;
+        }
+#endif
+        if (demo_name != "mesh" && (options.editor_camera || options.verify_rendering || options.resize_test ||
+                                    !options.capture_path.empty() || options.exposure != 1.0f || !options.tone_mapping))
+        {
+            std::fputs("Camera and post-processing options apply to the mesh demo\n", stderr);
             return 1;
         }
         if (options.resize_test && frame_limit == 0)
@@ -419,7 +446,19 @@ namespace rover
         }
         if (!options.capture_path.empty() && frame_limit == 0)
         {
-            frame_limit = 1;
+            frame_limit = options.verify_camera ? 8 : 1;
+        }
+        if (options.verify_camera)
+        {
+            if (frame_limit == 0)
+            {
+                frame_limit = 8;
+            }
+            if (frame_limit < 8 || options.resize_test)
+            {
+                std::fputs("--verify-camera requires at least 8 frames and a fixed window extent\n", stderr);
+                return 1;
+            }
         }
         register_core_types();
 

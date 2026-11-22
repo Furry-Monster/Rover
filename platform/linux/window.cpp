@@ -5,6 +5,7 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_vulkan.h>
 
+#include <algorithm>
 #include <climits>
 
 namespace rover
@@ -68,6 +69,22 @@ namespace rover
             return false;
         }
         return true;
+    }
+
+    void Window::get_logical_size(u32& width, u32& height) const
+    {
+        int w = 0, h = 0;
+        if (window_)
+        {
+            SDL_GetWindowSize(window_, &w, &h);
+        }
+        width  = static_cast<u32>(std::max(w, 0));
+        height = static_cast<u32>(std::max(h, 0));
+    }
+
+    bool Window::set_relative_mouse_mode(bool enabled)
+    {
+        return window_ ? SDL_SetWindowRelativeMouseMode(window_, enabled) : !enabled;
     }
 
     void Window::shutdown()

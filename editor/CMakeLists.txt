@@ -6,6 +6,7 @@ message(STATUS "[Rover] Configuring editor...")
 # Both consume the same module + service layer; they share the editor
 # bootstrap defined here.
 # ---------------------------------------------------------------------------
+add_subdirectory(viewport)
 add_subdirectory(gui)
 add_subdirectory(cli)
 
@@ -19,6 +20,7 @@ rover_add_library(rover_editor
         Rover::Modules
         rover_editor_gui
         rover_editor_cli
+        rover_editor_viewport
     FOLDER "Rover/Editor"
 )
 

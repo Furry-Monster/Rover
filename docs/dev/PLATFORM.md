@@ -33,7 +33,7 @@ Linux 平台层基于 **SDL3** 抹平窗口与输入差异，并通过 `core/gra
 | `EventPump` | `event_pump.{h,cpp}` | SDL 事件 → 引擎事件总线翻译 |
 | `TimeSource` | `time_source.{h,cpp}` | 高精度计时器、delta time |
 | `LinuxPlatform` | `linux_platform.{h,cpp}` | 进程级单例 façade，拥有上述三个对象 |
-| 输入事件 | `input_events.h` | `KeyEvent`、`MouseButtonEvent` 等 POD 载荷 |
+| 输入事件 | `core/input/input_events.h` | `KeyEvent`、`MouseButtonEvent` 等 POD 载荷 |
 
 CMake target：`rover_platform_linux`（具体）+ `rover_platform`（聚合 façade，别名 `Rover::Platform`），类型 STATIC，依赖 `Rover::Core`、`SDL3::SDL3`、`Vulkan::Headers`、`rover_platform_libs`。
 
@@ -51,10 +51,11 @@ platform/
     ├── event_pump.{h,cpp}            EventPump 类
     ├── time_source.{h,cpp}           TimeSource 类
     ├── linux_platform.{h,cpp}        LinuxPlatform 单例
-    ├── input_events.h                输入事件 POD + KeyCode/MouseButton 枚举
     ├── register_types.{h,cpp}        register_linux_platform 入口
     └── CMakeLists.txt                rover_platform_linux 静态库
 ```
+
+输入载荷位于 `core/input/input_events.h`，供平台与编辑器共享。
 
 其他平台（`windows/`、`mac/`、`android/`、`ios/`、`web/`）保留 `register_types.{h,cpp}` 与 `CMakeLists.txt` 占位，未实现。
 
@@ -92,6 +93,8 @@ public:
     [[nodiscard]] u32  get_width()    const override;
     [[nodiscard]] u32  get_height()   const override;
     [[nodiscard]] bool should_close() const override;
+    void get_logical_size(u32& width, u32& height) const override;
+    bool set_relative_mouse_mode(bool enabled) override;
 
     // 平台内部（EventPump 调用）
     [[nodiscard]] SDL_Window* native() const;
@@ -105,6 +108,7 @@ public:
 - **SDL3 窗口创建**：`SDL_CreateWindow(title, w, h, SDL_WINDOW_VULKAN | SDL_WINDOW_RESIZABLE)`，参数为标题、尺寸和标志。
 - **Vulkan surface 创建**：`SDL_Vulkan_CreateSurface(window_, instance, allocator, surface)`，SDL3 签名增加了 `allocator` 参数（传 `nullptr`）。
 - **Vulkan 扩展查询**：`SDL_Vulkan_GetInstanceExtensions(&count)` 直接返回 `const char* const*`，无需中间缓冲区（与 SDL2 不同）。
+- **逻辑尺寸与输入捕获**：`get_logical_size()` 使用 SDL_GetWindowSize；drawable 尺寸用于渲染。`set_relative_mouse_mode()` 包装 SDL_SetWindowRelativeMouseMode，在事件轮询后调用。编辑导航见 [EDITOR_CAMERA](EDITOR_CAMERA.md)。
 - **调整尺寸**：`resize(width, height)` 调用 SDL_SetWindowSize / SDL_SyncWindow；事件泵更新实际尺寸，驱动在后续帧重建交换链。`--resize-test` 验证后处理目标重建，见 [POST_PROCESS](POST_PROCESS.md)。
 - **不可复制**：`Window` 持有唯一 `SDL_Window*` 资源，复制构造与赋值已 `delete`。
 - **析构自动 shutdown**：`~Window()` 调用 `shutdown()` 释放窗口。
@@ -194,8 +198,6 @@ public:
 private:
     EventBus& bus_;
     Window&   window_;
-    f32       last_mouse_x_, last_mouse_y_;
-    bool      have_last_mouse_;
 
     [[nodiscard]] KeyCode translate_scancode(int scancode) const;
     [[nodiscard]] u32     translate_modifiers(u16 sdl_mod) const;
@@ -206,20 +208,19 @@ private:
 
 | SDL 事件 | 引擎事件 | 副作用 |
 |----------|---------|--------|
+| `SDL_EVENT_WINDOW_CLOSE_REQUESTED` | `WindowCloseEvent` | `window_.mark_should_close()` |
 | `SDL_EVENT_QUIT` | `WindowCloseEvent` | `window_.mark_should_close()` |
 | `SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED` | `WindowResizeEvent` | `window_.set_size(w, h)`（drawable 像素） |
 | `SDL_EVENT_WINDOW_FOCUS_GAINED/LOST` | `WindowFocusEvent` | — |
 | `SDL_EVENT_KEY_DOWN/UP` | `KeyEvent` | — |
 | `SDL_EVENT_MOUSE_BUTTON_DOWN/UP` | `MouseButtonEvent` | — |
-| `SDL_EVENT_MOUSE_MOTION` | `MouseMoveEvent` | 维护 `last_mouse_*_` 用于计算 dx/dy |
-| `SDL_EVENT_MOUSE_WHEEL` | `MouseWheelEvent` | — |
+| `SDL_EVENT_MOUSE_MOTION` | `MouseMoveEvent` | 使用 SDL 的 `xrel/yrel` |
+| `SDL_EVENT_MOUSE_WHEEL` | `MouseWheelEvent` | 将 `SDL_MOUSEWHEEL_FLIPPED` 转为统一方向 |
 | 其他 | 忽略 | — |
 
 ### 5.3 鼠标 dx/dy 策略
 
-- 第一帧使用 SDL 自身提供的 `xrel`/`yrel`（SDL 内部计算的相对位移）
-- 后续帧使用上次记录位置与当前位置之差
-- 这避免了首帧 dx/dy 异常大的问题
+每个运动事件直接转发 SDL 的 `xrel/yrel`，坐标使用逻辑单位；相对模式下绝对坐标可保持不变，运动仍被保留。窗口、键盘和鼠标事件按当前窗口 ID 过滤；`SDL_EVENT_QUIT` 作用于进程。
 
 ### 5.4 SDL3 事件字段
 
@@ -372,7 +373,7 @@ run_main_loop():              //
 ### 9.2 内部依赖图
 
 ```
-input_events.h
+core/input/input_events.h
     ↓
 window.h ← WindowSystem (core/graphics/)
     ↓

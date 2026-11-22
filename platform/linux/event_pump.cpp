@@ -11,7 +11,8 @@ namespace rover
 
     void EventPump::poll()
     {
-        SDL_Event e;
+        const auto window_id = SDL_GetWindowID(window_.native());
+        SDL_Event  e;
         while (SDL_PollEvent(&e))
         {
             switch (e.type)
@@ -23,8 +24,23 @@ namespace rover
                     break;
                 }
 
+                case SDL_EVENT_WINDOW_CLOSE_REQUESTED:
+                {
+                    if (e.window.windowID != window_id)
+                    {
+                        break;
+                    }
+                    bus_.publish(WindowCloseEvent{});
+                    window_.mark_should_close();
+                    break;
+                }
+
                 case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED:
                 {
+                    if (e.window.windowID != window_id)
+                    {
+                        break;
+                    }
                     const u32 w = static_cast<u32>(e.window.data1 > 0 ? e.window.data1 : 0);
                     const u32 h = static_cast<u32>(e.window.data2 > 0 ? e.window.data2 : 0);
                     window_.set_size(w, h);
@@ -34,11 +50,19 @@ namespace rover
 
                 case SDL_EVENT_WINDOW_FOCUS_GAINED:
                 {
+                    if (e.window.windowID != window_id)
+                    {
+                        break;
+                    }
                     bus_.publish(WindowFocusEvent{true});
                     break;
                 }
                 case SDL_EVENT_WINDOW_FOCUS_LOST:
                 {
+                    if (e.window.windowID != window_id)
+                    {
+                        break;
+                    }
                     bus_.publish(WindowFocusEvent{false});
                     break;
                 }
@@ -46,6 +70,10 @@ namespace rover
                 case SDL_EVENT_KEY_DOWN:
                 case SDL_EVENT_KEY_UP:
                 {
+                    if (e.key.windowID != window_id)
+                    {
+                        break;
+                    }
                     KeyEvent ke{};
                     ke.key       = translate_scancode(static_cast<int>(e.key.scancode));
                     ke.pressed   = e.key.down;
@@ -58,6 +86,10 @@ namespace rover
                 case SDL_EVENT_MOUSE_BUTTON_DOWN:
                 case SDL_EVENT_MOUSE_BUTTON_UP:
                 {
+                    if (e.button.windowID != window_id)
+                    {
+                        break;
+                    }
                     MouseButtonEvent mb{};
                     switch (e.button.button)
                     {
@@ -88,33 +120,33 @@ namespace rover
 
                 case SDL_EVENT_MOUSE_MOTION:
                 {
+                    if (e.motion.windowID != window_id)
+                    {
+                        break;
+                    }
                     MouseMoveEvent mm{};
-                    mm.x = e.motion.x;
-                    mm.y = e.motion.y;
-                    if (have_last_mouse_)
-                    {
-                        mm.dx = mm.x - last_mouse_x_;
-                        mm.dy = mm.y - last_mouse_y_;
-                    }
-                    else
-                    {
-                        // SDL also exposes xrel/yrel; prefer those on the very
-                        // first event so dx/dy are sensible from frame zero.
-                        mm.dx = e.motion.xrel;
-                        mm.dy = e.motion.yrel;
-                    }
-                    last_mouse_x_    = mm.x;
-                    last_mouse_y_    = mm.y;
-                    have_last_mouse_ = true;
+                    mm.x  = e.motion.x;
+                    mm.y  = e.motion.y;
+                    mm.dx = e.motion.xrel;
+                    mm.dy = e.motion.yrel;
                     bus_.publish(mm);
                     break;
                 }
 
                 case SDL_EVENT_MOUSE_WHEEL:
                 {
+                    if (e.wheel.windowID != window_id)
+                    {
+                        break;
+                    }
                     MouseWheelEvent mw{};
                     mw.dx = e.wheel.x;
                     mw.dy = e.wheel.y;
+                    if (e.wheel.direction == SDL_MOUSEWHEEL_FLIPPED)
+                    {
+                        mw.dx = -mw.dx;
+                        mw.dy = -mw.dy;
+                    }
                     bus_.publish(mw);
                     break;
                 }

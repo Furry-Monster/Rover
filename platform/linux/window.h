@@ -47,6 +47,9 @@ namespace rover
 
         [[nodiscard]] u32 get_height() const override { return height_; }
 
+        void get_logical_size(u32& width, u32& height) const override;
+        bool set_relative_mouse_mode(bool enabled) override;
+
         [[nodiscard]] bool should_close() const override { return should_close_; }
 
         // ---- Native handle access (consumed by EventPump) ----

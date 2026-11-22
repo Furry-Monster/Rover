@@ -110,6 +110,7 @@
 里程碑：
 - ✅ 首个静态模型闭环：glTF/GLB、PNG/JPEG、基础颜色贴图、多 primitive、节点变换、共享 GPU 缓存、场景持久路径与注册表 JSON 快照，见 [静态模型资产](../dev/STATIC_MODEL_ASSETS.md)
 - 🎯 资产管线后续：编辑器 import/export、独立材质资源、资源扫描与增量导入
+- ✅ `editor/viewport/`：编辑相机导航、正交/透视切换、独立取景状态与 CPU/GPU 输入回放验证，见 [编辑相机](../dev/EDITOR_CAMERA.md)
 - 🎯 `editor/gui/`：ImGui 主循环 + Dock + Inspector + Asset Browser + Scene Tree
 - 🎯 `editor/cli/`：`import / export / build / run / list` 命令族
 - 🎯 `modules/animation/`：骨骼 + 状态机（无混合树）

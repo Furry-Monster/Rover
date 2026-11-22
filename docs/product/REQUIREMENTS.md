@@ -111,6 +111,7 @@ NNN 一旦分配永不重用。同一编号的需求可以演化（更新描述�
 | F-505 | Play-In-Editor 模式 | Accepted | v0.4 | editor/gui/ |
 | F-506 | CLI 编辑器入口（AI Agent 友好） | Accepted | v0.3 | editor/cli/ |
 | F-507 | CLI: import / export / build / run / list 命令 | Accepted | v0.3 | editor/cli/commands/ |
+| F-508 | 编辑相机：环绕、平移、缩放、飞行、投影切换与复位 | Implemented | v0.3 | [操作与验证](../dev/EDITOR_CAMERA.md)、[ADR-0020](adr/ADR-0020-editor-camera-navigation.md) |
 
 ### 1.7 工具与构建
 
