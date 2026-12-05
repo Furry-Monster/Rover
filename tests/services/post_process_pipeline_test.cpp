@@ -22,6 +22,47 @@ namespace
     }
 } // namespace
 
+TEST_CASE("PostProcessPipeline: editor viewport has independent extent and an external sampled output")
+{
+    PostProcessDevice   device;
+    PostProcessPipeline pipeline(device);
+    REQUIRE(initialize(pipeline));
+    REQUIRE(pipeline.prepare(320, 180));
+    CHECK(pipeline.width() == 320);
+    CHECK(pipeline.height() == 180);
+    TextureDesc desc{};
+    desc.width        = 320;
+    desc.height       = 180;
+    desc.format       = Format::R8G8B8A8_UNORM;
+    desc.usage        = TextureUsage::ColorAttachment | TextureUsage::Sampled;
+    const auto output = device.create_texture(desc);
+    FrameGraph graph;
+    REQUIRE(pipeline.add_passes(graph, device.screens[0], {}, {}, {}, output));
+    const auto scene = pipeline.output_resource();
+    CHECK(graph.resource(scene).texture == output);
+    bool       gui_executed = false;
+    const auto gui          = graph.add_pass(
+        "gui",
+        [=](PassBuilder& builder) { builder.read(scene, ResourceAccess::ShaderRead); },
+        [&](PassExecuteContext&) { gui_executed = true; });
+    REQUIRE(graph.compile());
+    CHECK(graph.execution_order().back() == gui);
+    REQUIRE(pipeline.prepare_resources(graph));
+    REQUIRE(graph.execute(device));
+    CHECK(gui_executed);
+    CHECK(device.draws == 1);           // Only tone mapping; the editor owns presentation.
+    CHECK(device.textures.size() == 3); // Imported LDR plus transient HDR and depth.
+    graph.reset();
+    device.serial    = 0;
+    device.completed = 1;
+    REQUIRE(pipeline.prepare(640, 360));
+    CHECK(pipeline.generation() == 2);
+    pipeline.shutdown();
+    CHECK(device.live.contains(output)); // Borrowed output remains caller-owned.
+    device.destroy_texture(output);
+    CHECK(device.live.empty());
+}
+
 TEST_CASE("PostProcessPipeline: per-image targets survive steady frames and rebuild on image or extent changes")
 {
     PostProcessDevice device;

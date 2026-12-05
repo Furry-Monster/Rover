@@ -81,7 +81,7 @@
 | **VulkanMemoryAllocator** | vendored | MIT | GPU 内存分配（VMA） | 源码副本 + `add_subdirectory`（header-only） |
 | **EnTT** | vendored | MIT | ECS（用于 modules/scene） | 源码副本 + INTERFACE target（header-only） |
 | **spdlog** | vendored | MIT | 日志（core/log 封装） | 源码副本 + `add_subdirectory` |
-| **ImGui** | vendored | MIT | 编辑器 GUI（待 Phase 3） | 源码副本 + 手写 STATIC target |
+| **ImGui** | v1.92.5-docking / 固定归档与 SHA-256 | MIT | Dock 编辑器、SDL3/Vulkan 后端 | 源码副本 + 手写 STATIC target |
 | **doctest** | vendored | MIT | 单元测试框架 | 源码副本 + INTERFACE target（header-only） |
 
 **手动 vendor / Git 核对**：`vendor/` 顶层仅包含上表所列库的源码目录（SDL、volk、VulkanMemoryAllocator、spdlog、entt、imgui、doctest、slang、Vulkan-Headers、cgltf、stb）及第一方 wrapper 目录；不含 `glm/`（线性代数为第一方 [`core/math`](../../core/math/)）。工程根 CMake 仅 `add_subdirectory(vendor)` 接入第三方；不使用 submodule（根目录无 `.gitmodules`）、不在第一方 CMake 中使用 `FetchContent` / `ExternalProject`。各上游库自带的示例 / 测试子目录中的 CMake 脚本不作 Rover 正式构建图的一部分。
@@ -352,3 +352,5 @@ target_link_libraries(rover_driver_vulkan PRIVATE Rover::Vulkan)
 ### 静态模型导入依赖
 
 cgltf 1.15 固定到 `85cd62382dfea638278962690cf515023f33ed00`，stb_image 2.34 固定到 stb 提交 `6b5799bae8a1fe3792691ef4b72ae26434c3e799`。仅保留所需头文件与 LICENSE，归档 SHA-256 和 retained_files 记录在 manifest。第一方 wrapper 在 vendor 中各编译一次，通过 serialization 的 PRIVATE 依赖接入；cgltf 使用 FileAccess 回调，stb_image 关闭 stdio 并只启用 PNG/JPEG。选择依据见 [ADR-0019](../product/adr/ADR-0019-static-model-assets.md)。
+
+ImGui Docking 源码更新依据 [ADR-0021](../product/adr/ADR-0021-editor-gui.md)，固定 v1.92.5-docking 官方归档，SHA-256 见 manifest。保留上游源码与许可证，未修改上游实现；本次切换增加 Dock API 并采用该版本配套的 SDL3/Vulkan 后端。验证入口见 [EDITOR_GUI](../dev/EDITOR_GUI.md)。

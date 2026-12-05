@@ -395,3 +395,5 @@ TEST_CASE("Async job completes")
 - [`docs/dev/CORE.md`](../dev/CORE.md) — 被测系统的设计
 - [`docs/dev/MISC.md`](../dev/MISC.md) §5.6 `rover test` 子命令
 - [`docs/product/REQUIREMENTS.md`](../product/REQUIREMENTS.md) §2.4 可测试性需求
+
+编辑器 GUI 测试见 `tests/editor/editor_gui_test.cpp`、`scene_document_test.cpp` 与 `viewport_input_test.cpp`；包含真实 ImGui 鼠标/键盘事件驱动的选择、改名、保存和退出弹窗。GPU 回归运行 `python3 misc/scripts/editor_gui_gpu_regression.py`，前提和证据路径见 [EDITOR_GUI](../dev/EDITOR_GUI.md)。

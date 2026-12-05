@@ -79,8 +79,9 @@ target_link_libraries(rover
 )
 
 if (ROVER_EDITOR)
-    target_sources(rover PRIVATE editor_camera_verifier.cpp)
+    target_sources(rover PRIVATE editor_camera_verifier.cpp editor_gui_backend.cpp)
     target_link_libraries(rover PRIVATE Rover::Editor)
+    target_link_libraries(rover PRIVATE Rover::Vulkan)
     target_compile_definitions(rover PRIVATE ROVER_EDITOR_BUILD=1)
 endif ()
 

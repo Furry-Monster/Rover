@@ -38,6 +38,7 @@ namespace rover
         void update(f32 delta_seconds);
         void cancel_navigation();
         void reset();
+        bool focus(const Vector3& center, f32 radius);
 
         [[nodiscard]] Mat4 view_matrix() const;
         [[nodiscard]] Mat4 projection_matrix(f32 aspect) const;

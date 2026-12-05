@@ -57,6 +57,8 @@ namespace rover
 
         void mark_should_close() { should_close_ = true; }
 
+        void cancel_close() { should_close_ = false; }
+
         void set_size(u32 w, u32 h)
         {
             width_  = w;

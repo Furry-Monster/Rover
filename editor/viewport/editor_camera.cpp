@@ -138,6 +138,23 @@ namespace rover
         cancel_navigation();
     }
 
+    bool EditorCamera::focus(const Vector3& center, f32 radius)
+    {
+        if (!std::isfinite(center.x()) || !std::isfinite(center.y()) || !std::isfinite(center.z()) ||
+            !std::isfinite(radius) || radius <= 0)
+        {
+            return false;
+        }
+        cancel_navigation();
+        state_.distance = std::max(radius * 2.5f, 0.5f);
+        state_.position = center - state_.forward * state_.distance;
+        if (state_.lens.orthographic)
+        {
+            state_.lens.ortho_size = std::max(radius * 2.5f, 0.5f);
+        }
+        return true;
+    }
+
     void EditorCamera::on_key(const KeyEvent& event)
     {
         const auto key = static_cast<usize>(event.key);

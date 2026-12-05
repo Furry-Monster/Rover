@@ -20,6 +20,7 @@ namespace rover
         bool        resize_test      = false;
         bool        editor_camera    = false;
         bool        verify_camera    = false;
+        bool        editor_gui       = false;
         std::string capture_path;
         std::string asset_registry_path;
     };

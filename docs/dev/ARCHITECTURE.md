@@ -557,7 +557,8 @@ Editor 位于 Layer 5，依赖 services 与 modules，以驱动编辑器功能�
 - [x] **main/mesh_demo**：ECS 立方体 + 相机 + 平行光 demo，FrameGraph 驱动
 - [x] **main/builtin_assets/scenes/demos/**：Phase 2 的六个 version 2 场景示例（默认立方体、几何体展台、父子层级、深度遮挡、正交建筑、棋盘庭院），通过同一 `--scene` 入口加载，见 [运行说明](../../main/builtin_assets/scenes/demos/README.md)。内置 cube / quad / sphere 使用与外法线一致的三角形绕序，支持背面剔除。
 - [x] **Phase 2 场景加载闭环**（[ADR-0011](../product/adr/ADR-0011-scene-mesh-resource-paths.md)）：场景 version 2 持久化 `MeshComponent::mesh_asset` 路径，运行时句柄不落盘；serialization 模块中的 `MeshAssetCache` 通过 `GraphicsDevice` 恢复并共享 cube / quad / sphere 缓冲。缓存独占 GPU 缓冲，组件借用句柄，缓存销毁早于设备关闭。加载成功替换目标 World，失败保留原 World；JSON 组件恢复向量与四元数字典。demo 的 `--scene` 文件只在不存在时初始化，渲染实际加载的 World。
-- [ ] **editor/gui/**：ImGui 主循环、Dock、Inspector、Asset Browser（Phase 3）
+- [x] **editor/gui/**：ImGui 主循环、Dock、独立视口、Scene Tree、基础 Inspector 与场景保存（[操作与架构](EDITOR_GUI.md)）
+- [ ] **editor/gui/**：Asset Browser、通用反射 Inspector、Undo/Redo 与 Gizmo（Phase 3）
 - [ ] **editor/cli/**：命令解析、暴露 `import / export / build`（Phase 3）
 - [ ] **tests/services & drivers/**：`GraphicsDevice` mock 已落地 ([tests/services/frame_graph_test.cpp](../../tests/services/frame_graph_test.cpp))；穿过 driver 层的集成测试推迟到有 headless GPU CI
 
@@ -599,3 +600,5 @@ Editor 位于 Layer 5，依赖 services 与 modules，以驱动编辑器功能�
 ---
 
 *Rover Engine v0.1.0 — 文档版本与项目版本同步。*
+
+GUI 后端位于 `main/editor_gui_backend.*`，在组合根连接 ImGui 的 SDL3/Vulkan 适配；editor 层只依赖平台无关事件、场景模块与 ImGui 核心 API。视口 LDR 纹理由组合根拥有，PostProcessPipeline 与 GUI pass 通过 Frame Graph 声明写入和采样依赖。见 [ADR-0021](../product/adr/ADR-0021-editor-gui.md)。

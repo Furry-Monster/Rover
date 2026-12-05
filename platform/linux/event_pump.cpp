@@ -15,6 +15,10 @@ namespace rover
         SDL_Event  e;
         while (SDL_PollEvent(&e))
         {
+            if (observer_)
+            {
+                observer_(e);
+            }
             switch (e.type)
             {
                 case SDL_EVENT_QUIT:

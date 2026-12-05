@@ -455,3 +455,7 @@ register_types.cpp
 ---
 
 *Rover Engine Platform v0.1.0 — 文档版本与实现同步。*
+
+## 编辑器原生事件观察
+
+`EventPump::set_native_observer` 在翻译每个 SDL_Event 前通知组合根的 ImGui SDL3 后端，不吞掉窗口生命周期事件；后端销毁前清除观察者。`Window::cancel_close` 用于未保存退出弹窗取消关闭请求。相机区域路由在 editor/viewport，见 [EDITOR_GUI](EDITOR_GUI.md)。

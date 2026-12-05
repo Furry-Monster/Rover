@@ -31,12 +31,13 @@ namespace rover
                         bool              enable_readback = false);
         // Call after begin_frame(). Rebuilds transactionally after GPU idle when
         // image handles, extent or format change. Zero extents are rejected.
-        bool prepare();
+        bool prepare(u32 viewport_width = 0, u32 viewport_height = 0);
         bool add_passes(FrameGraph&         graph,
                         TextureHandle       screen,
                         PassSetupFn         scene_setup,
                         PassExecuteFn       scene_execute,
-                        PostProcessSettings settings = {});
+                        PostProcessSettings settings        = {},
+                        TextureHandle       viewport_output = INVALID_HANDLE);
 
         bool prepare_resources(FrameGraph& graph) { return graph.prepare_resources(pool_); }
 
@@ -53,6 +54,8 @@ namespace rover
         [[nodiscard]] u64 generation() const { return generation_; }
 
         [[nodiscard]] bool readback_enabled() const { return readback_enabled_; }
+
+        [[nodiscard]] RenderResourceId output_resource() const { return output_resource_; }
 
     private:
         RenderBindGroupId make_bindings(FrameGraph& graph, RenderResourceId texture);
@@ -86,5 +89,6 @@ namespace rover
         bool                       initialized_      = false;
         bool                       readback_enabled_ = false;
         TextureHandle              copied_screen_    = INVALID_HANDLE;
+        RenderResourceId           output_resource_  = INVALID_RESOURCE_ID;
     };
 } // namespace rover

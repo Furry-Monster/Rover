@@ -5,13 +5,13 @@ namespace rover
 
     void register_editor_gui()
     {
-        // TODO: bootstrap ImGui context, register editor docks, viewports,
-        // inspectors, asset browsers.
+        // Runtime GUI ownership is scoped to --editor in the composition root.
+        // Registration also runs for non-GUI demos; it must not allocate a context.
     }
 
     void unregister_editor_gui()
     {
-        // TODO: shutdown ImGui editor and release resources.
+        // EditorGui and its backend release runtime resources before device shutdown.
     }
 
 } // namespace rover

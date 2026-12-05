@@ -9,6 +9,7 @@
 | 理解层级、构建目标和注册顺序 | [ARCHITECTURE](dev/ARCHITECTURE.md) |
 | 查询核心、平台和驱动 API | [CORE](dev/CORE.md)、[PLATFORM](dev/PLATFORM.md)、[DRIVERS](dev/DRIVERS.md) |
 | 导入静态模型、贴图与保存资产索引 | [STATIC_MODEL_ASSETS](dev/STATIC_MODEL_ASSETS.md) |
+| 使用 Dock、场景树、Inspector 并保存编辑 | [EDITOR_GUI](dev/EDITOR_GUI.md) |
 | 交互查看场景、操作编辑相机 | [EDITOR_CAMERA](dev/EDITOR_CAMERA.md) |
 | 加载场景与运行示例 | [SCENE_LOADING](dev/SCENE_LOADING.md)、[内置场景](../main/builtin_assets/scenes/demos/README.md) |
 | 声明渲染依赖、后处理与资源同步 | [FRAME_GRAPH](dev/FRAME_GRAPH.md)、[TRANSIENT_RESOURCES](dev/TRANSIENT_RESOURCES.md)、[TEXTURE_SUBRESOURCES](dev/TEXTURE_SUBRESOURCES.md)、[POST_PROCESS](dev/POST_PROCESS.md) |

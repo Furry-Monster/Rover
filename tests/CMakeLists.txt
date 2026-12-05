@@ -41,6 +41,7 @@ add_test(NAME rover_tests COMMAND rover_tests)
 
 if (ROVER_EDITOR)
     target_link_libraries(rover_tests PRIVATE Rover::EditorViewport)
+    target_link_libraries(rover_tests PRIVATE rover_editor_gui)
     target_compile_definitions(rover_tests PRIVATE ROVER_TEST_EDITOR_VIEWPORT=1)
 endif ()
 if (ROVER_PLATFORM STREQUAL "linux")

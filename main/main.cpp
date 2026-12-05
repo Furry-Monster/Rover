@@ -320,12 +320,18 @@ namespace rover
                           "      --verify-rendering --capture path.ppm --resize-test\n"
                           "      --asset-registry path.json\n"
                           "      --camera scene|editor --verify-camera (8+ frames)\n"
+                          "      --editor (Dock GUI, Scene Tree, Inspector and scene viewport)\n"
                           "resize-test defaults to 8 frames and requires at least 6.");
                 return 0;
             }
             if (arg == "--verify-rendering")
             {
                 options.verify_rendering = true;
+                continue;
+            }
+            if (arg == "--editor")
+            {
+                options.editor_gui = true;
                 continue;
             }
             if (arg == "--resize-test")
@@ -421,6 +427,15 @@ namespace rover
         if (options.verify_camera)
         {
             options.editor_camera = true;
+        }
+        if (options.editor_gui)
+        {
+            options.editor_camera = true;
+            if (options.verify_camera)
+            {
+                std::fputs("--verify-camera uses a standalone viewport; run it separately from --editor\n", stderr);
+                return 1;
+            }
         }
 #ifndef ROVER_EDITOR_BUILD
         if (options.editor_camera)

@@ -142,6 +142,29 @@ namespace rover
     class GraphicsDeviceVulkan : public GraphicsDevice
     {
     public:
+        // Non-owning interop for composition-root integrations (e.g. ImGui).
+        [[nodiscard]] VkInstance native_instance() const { return instance_.handle(); }
+
+        [[nodiscard]] const VkDeviceWrapper& native_device() const { return device_; }
+
+        [[nodiscard]] VkRenderPass native_render_pass(RenderPassHandle handle)
+        {
+            const auto* resource = render_passes_.get(handle);
+            return resource ? resource->pass : VK_NULL_HANDLE;
+        }
+
+        [[nodiscard]] VkCommandBuffer native_command_list(CommandListHandle handle)
+        {
+            const auto* resource = command_lists_.get(handle);
+            return resource ? resource->buffer : VK_NULL_HANDLE;
+        }
+
+        [[nodiscard]] VkImageView native_texture_view(TextureHandle handle)
+        {
+            const auto* resource = textures_.get(handle);
+            return resource ? resource->view : VK_NULL_HANDLE;
+        }
+
         GraphicsDeviceVulkan();
         ~GraphicsDeviceVulkan() override;
 

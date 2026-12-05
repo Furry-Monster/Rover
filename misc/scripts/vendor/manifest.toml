@@ -101,3 +101,11 @@ archive = "https://codeload.github.com/KhronosGroup/Vulkan-Headers/tar.gz/387259
 sha256 = "d90e6eb2ed69efce8cf49793404b09fbdb7066ea2b624f3f3ea3c8dbc5fa52a0"
 path = "vendor/Vulkan-Headers"
 license = "Apache-2.0 AND MIT"
+
+[packages."imgui"]
+version = "1.92.5-docking"
+repository = "https://github.com/ocornut/imgui"
+archive = "https://codeload.github.com/ocornut/imgui/tar.gz/refs/tags/v1.92.5-docking"
+sha256 = "c816c20e8c75f3e15ae867350e79925502d1a6a85938bb1a73b8927e5f31f9cb"
+path = "vendor/imgui"
+license = "MIT"

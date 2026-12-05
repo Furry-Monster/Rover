@@ -104,10 +104,10 @@ NNN 一旦分配永不重用。同一编号的需求可以演化（更新描述�
 
 | ID | 描述 | 状态 | 实现版本 / 计划 | 备注 |
 |----|------|------|----------------|-----|
-| F-501 | GUI 编辑器主框架（ImGui + Dock） | Accepted | v0.3 | editor/gui/ |
-| F-502 | Inspector 面板（基于反射） | Accepted | v0.3 | editor/gui/ |
+| F-501 | GUI 编辑器主框架（ImGui + Dock） | Implemented | v0.3 | [Dock、独立视口与生命周期](../dev/EDITOR_GUI.md) |
+| F-502 | Inspector 面板（基于反射） | Accepted | v0.3 | 基础 Name / Transform 编辑和保存已实现；通用反射 Inspector 待完成 |
 | F-503 | Asset Browser | Accepted | v0.3 | editor/gui/ |
-| F-504 | Scene Tree 视图 | Accepted | v0.3 | editor/gui/ |
+| F-504 | Scene Tree 视图 | Implemented | v0.3 | 层级显示、实体选择与聚焦；[操作](../dev/EDITOR_GUI.md) |
 | F-505 | Play-In-Editor 模式 | Accepted | v0.4 | editor/gui/ |
 | F-506 | CLI 编辑器入口（AI Agent 友好） | Accepted | v0.3 | editor/cli/ |
 | F-507 | CLI: import / export / build / run / list 命令 | Accepted | v0.3 | editor/cli/commands/ |

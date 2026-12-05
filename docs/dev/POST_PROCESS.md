@@ -80,3 +80,7 @@ Frame Graph 已支持显式版本与覆盖依赖，见 [资源版本](FRAME_GRAP
 
 - 基于已支持的 [mip/layer/aspect 子资源](TEXTURE_SUBRESOURCES.md) 增加更多后处理 pass。
 - 接入 shader 优化插件时一并登记源码依赖。
+
+## Dock 编辑器输出
+
+`prepare(width, height)` 可独立指定视口像素尺寸；省略参数沿用交换链尺寸。`add_passes` 的可选 `viewport_output` 参数接受调用方拥有的 R8G8B8A8_UNORM 纹理，此时 tone map 写入该目标并省略直接呈现。GUI pass 读取 `output_resource()`，负责最终交换链合成。读回仍针对 LDR 视口；见 [EDITOR_GUI](EDITOR_GUI.md)。

@@ -54,6 +54,4 @@ python3 misc/scripts/editor_camera_gpu_regression.py
 
 ## 后续工作
 
-- 实体选中与聚焦选中对象。
-- Scene Tree、Inspector 与视口输入路由。
-- 编辑器 Dock 中的独立视口。
+实体选中、聚焦、Scene Tree、基础 Inspector、视口输入路由与 Dock 独立视口已实现，见 [编辑器 GUI](EDITOR_GUI.md)。后续改进基于模型包围盒的精确聚焦与视口拾取。

@@ -1,8 +1,12 @@
 #include "main/mesh_demo.h"
 
 #ifdef ROVER_EDITOR_BUILD
+    #include "editor/gui/editor_gui.h"
+    #include "editor/gui/scene_document.h"
     #include "editor/viewport/editor_camera.h"
+    #include "editor/viewport/viewport_input.h"
     #include "main/editor_camera_verifier.h"
+    #include "main/editor_gui_backend.h"
     #include "platform/linux/linux_platform.h"
 #endif
 
@@ -366,7 +370,12 @@ namespace rover
                       u32                    frame_limit,
                       const MeshDemoOptions& options)
     {
-        World          world;
+        World world;
+#ifdef ROVER_EDITOR_BUILD
+        // Backends outlive the post-process pool's framebuffers and textures.
+        std::unique_ptr<EditorGui>        gui;
+        std::unique_ptr<EditorGuiBackend> gui_backend;
+#endif
         MeshAssetCache meshes(device); // Outlives material bindings and the graph's pool.
         DemoResources  demo{device};
         if (!create_static_resources(device, demo, options))
@@ -431,9 +440,12 @@ namespace rover
         std::unique_ptr<EditorCamera>         editor_camera;
         EditorMouseCapture                    mouse_capture(window);
         std::unique_ptr<EditorCameraVerifier> camera_verifier;
+        std::unique_ptr<ViewportInput>        viewport_input;
+        SceneDocument                         document(world, scene_path);
         if (options.editor_camera)
         {
-            auto& events  = options.verify_camera ? camera_test_events : LinuxPlatform::get().events();
+            auto& events =
+                (options.verify_camera || options.editor_gui) ? camera_test_events : LinuxPlatform::get().events();
             editor_camera = std::make_unique<EditorCamera>(events);
             if (!editor_camera->initialize_from_scene(world))
             {
@@ -447,6 +459,16 @@ namespace rover
             ROVER_LOG_INFO("Editor camera: Alt+LMB orbit, MMB pan, RMB+WASD/QE fly, Shift fast, wheel zoom, P "
                            "projection, Home reset, Esc release");
         }
+        if (options.editor_gui)
+        {
+            gui         = std::make_unique<EditorGui>();
+            gui_backend = std::make_unique<EditorGuiBackend>(device, window, pump);
+            if (!gui_backend->initialize())
+            {
+                return 1;
+            }
+            viewport_input = std::make_unique<ViewportInput>(LinuxPlatform::get().events(), camera_test_events);
+        }
 #endif
 
         u32             rendered_frames = 0;
@@ -458,11 +480,50 @@ namespace rover
             pump.poll();
             time.tick();
 #ifdef ROVER_EDITOR_BUILD
+            if (gui && window.should_close())
+            {
+                window.cancel_close();
+                gui->request_close();
+            }
+#endif
+            if (window.should_close())
+            {
+                break;
+            }
+            if (!device.begin_frame())
+            {
+                continue;
+            }
+#ifdef ROVER_EDITOR_BUILD
+            if (gui)
+            {
+                if (!gui_backend->new_frame())
+                {
+                    device.end_frame();
+                    device.present();
+                    return 1;
+                }
+                gui->draw(document, *editor_camera, *viewport_input, [&](u32 w, u32 h) {
+                    return gui_backend->viewport_image(w, h);
+                });
+                if (!gui_backend->viewport_texture() &&
+                    !gui_backend->viewport_image(gui->viewport_width(), gui->viewport_height()))
+                {
+                    device.end_frame();
+                    device.present();
+                    return 1;
+                }
+            }
+#endif
+#ifdef ROVER_EDITOR_BUILD
             if (editor_camera)
             {
                 u32 logical_width = 0, logical_height = 0;
                 window.get_logical_size(logical_width, logical_height);
-                editor_camera->set_viewport(logical_width, logical_height);
+                if (!gui)
+                {
+                    editor_camera->set_viewport(logical_width, logical_height);
+                }
                 if (camera_verifier)
                 {
                     camera_verifier->before_update(rendered_frames);
@@ -479,11 +540,15 @@ namespace rover
                 }
             }
 #endif
-            if (!device.begin_frame())
+            u32 viewport_width = 0, viewport_height = 0;
+#ifdef ROVER_EDITOR_BUILD
+            if (gui)
             {
-                continue;
+                viewport_width  = gui->viewport_width();
+                viewport_height = gui->viewport_height();
             }
-            if (!demo.post.prepare())
+#endif
+            if (!demo.post.prepare(viewport_width, viewport_height))
             {
                 device.end_frame();
                 device.present();
@@ -615,7 +680,18 @@ namespace rover
                         }
                     });
                 },
-                {options.exposure, options.tone_mapping});
+                {options.exposure, options.tone_mapping}
+#ifdef ROVER_EDITOR_BUILD
+                ,
+                gui_backend ? gui_backend->viewport_texture() : INVALID_HANDLE
+#endif
+            );
+#ifdef ROVER_EDITOR_BUILD
+            if (added && gui_backend)
+            {
+                gui_backend->add_pass(graph, demo.post.output_resource());
+            }
+#endif
             const bool ready = added && graph.compile() && demo.post.prepare_resources(graph);
             if (ready)
             {
@@ -647,6 +723,12 @@ namespace rover
 #endif
             }
             ++rendered_frames;
+#ifdef ROVER_EDITOR_BUILD
+            if (gui && gui->should_exit())
+            {
+                break;
+            }
+#endif
             if (options.resize_test && rendered_frames == 2)
             {
                 const u32 next_width  = initial_width == 960 ? 1120 : 960;

@@ -108,10 +108,10 @@ namespace rover
         return graph.create_bind_group(bindings_layout_, {image, sampler});
     }
 
-    bool PostProcessPipeline::prepare()
+    bool PostProcessPipeline::prepare(u32 viewport_width, u32 viewport_height)
     {
-        const u32  width  = device_.get_swapchain_width();
-        const u32  height = device_.get_swapchain_height();
+        const u32  width  = viewport_width ? viewport_width : device_.get_swapchain_width();
+        const u32  height = viewport_height ? viewport_height : device_.get_swapchain_height();
         const auto format = device_.get_swapchain_format();
         const u32  count  = device_.get_swapchain_image_count();
         if (!initialized_ || width == 0 || height == 0 || count == 0 || format == Format::UNDEFINED ||
@@ -195,7 +195,8 @@ namespace rover
                                          TextureHandle       screen,
                                          PassSetupFn         scene_setup,
                                          PassExecuteFn       scene_execute,
-                                         PostProcessSettings settings)
+                                         PostProcessSettings settings,
+                                         TextureHandle       viewport_output)
     {
         if (std::find(screens_.begin(), screens_.end(), screen) == screens_.end() ||
             !std::isfinite(settings.exposure) || settings.exposure < 0.0f)
@@ -204,31 +205,38 @@ namespace rover
             return false;
         }
         TextureDesc texture{};
-        texture.width               = width_;
-        texture.height              = height_;
-        texture.format              = Format::R16G16B16A16_SFLOAT;
-        texture.usage               = TextureUsage::ColorAttachment | TextureUsage::Sampled;
-        const auto hdr              = graph.create_texture("scene.hdr", texture);
-        texture.format              = Format::D32_SFLOAT;
-        texture.usage               = TextureUsage::DepthStencilAttachment;
-        const auto depth            = graph.create_texture("scene.depth", texture);
-        texture.format              = Format::R8G8B8A8_UNORM;
-        texture.usage               = TextureUsage::ColorAttachment | TextureUsage::Sampled | TextureUsage::TransferSrc;
-        const auto ldr              = graph.create_texture("scene.ldr", texture);
-        const auto output           = graph.import_texture("screen", screen, screen_format_, width_, height_);
-        const auto tone_bindings    = make_bindings(graph, hdr);
-        const auto present_bindings = make_bindings(graph, ldr);
-        const auto width            = width_;
-        const auto height           = height_;
+        texture.width    = width_;
+        texture.height   = height_;
+        texture.format   = Format::R16G16B16A16_SFLOAT;
+        texture.usage    = TextureUsage::ColorAttachment | TextureUsage::Sampled;
+        const auto hdr   = graph.create_texture("scene.hdr", texture);
+        texture.format   = Format::D32_SFLOAT;
+        texture.usage    = TextureUsage::DepthStencilAttachment;
+        const auto depth = graph.create_texture("scene.depth", texture);
+        texture.format   = Format::R8G8B8A8_UNORM;
+        texture.usage    = TextureUsage::ColorAttachment | TextureUsage::Sampled | TextureUsage::TransferSrc;
+        const auto ldr =
+            viewport_output
+                ? graph.import_texture("scene.ldr", viewport_output, Format::R8G8B8A8_UNORM, width_, height_)
+                : graph.create_texture("scene.ldr", texture);
+        output_resource_         = ldr;
+        const auto tone_bindings = make_bindings(graph, hdr);
+        const auto width         = width_;
+        const auto height        = height_;
         // Consumers intentionally register first; compilation derives the order.
-        const auto present = graph.add_pass(
-            "present",
-            [=](PassBuilder& b) { b.read(ldr); },
-            [this, present_bindings, width, height, settings](PassExecuteContext& ctx) {
-                draw_fullscreen(
-                    ctx, present_pipeline_, ctx.graph.bind_group(present_bindings), width, height, settings);
-            });
-        graph.set_render_target(present, present_pass_, output, {});
+        if (!viewport_output)
+        {
+            const auto present_bindings = make_bindings(graph, ldr);
+            const auto output           = graph.import_texture("screen", screen, screen_format_, width_, height_);
+            const auto present          = graph.add_pass(
+                "present",
+                [=](PassBuilder& b) { b.read(ldr); },
+                [this, present_bindings, width, height, settings](PassExecuteContext& ctx) {
+                    draw_fullscreen(
+                        ctx, present_pipeline_, ctx.graph.bind_group(present_bindings), width, height, settings);
+                });
+            graph.set_render_target(present, present_pass_, output, {});
+        }
         const auto tone = graph.add_pass(
             "tone_map",
             [=](PassBuilder& b) { b.read(hdr); },

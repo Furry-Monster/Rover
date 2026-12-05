@@ -772,3 +772,7 @@ device->init(window);                           // window 实现 WindowSystem �
 ---
 
 验收环境和回归结果见 [Phase 2 验收](PHASE2_ACCEPTANCE.md)。
+
+## ImGui 原生互操作
+
+`GraphicsDeviceVulkan::native_instance/native_device/native_render_pass/native_command_list/native_texture_view` 仅供 `main/` 组合根连接官方 ImGui Vulkan 后端；句柄为借用值，不转移所有权。同步与附件转换继续经过 GraphicsDevice / Frame Graph。见 [ADR-0021](../product/adr/ADR-0021-editor-gui.md)。

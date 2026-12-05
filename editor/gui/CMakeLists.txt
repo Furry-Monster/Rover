@@ -8,6 +8,7 @@ rover_add_library(rover_editor_gui
         Rover::Core
         Rover::Services
         Rover::Modules
+        rover_editor_viewport
         imgui
     FOLDER "Rover/Editor"
 )
